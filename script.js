@@ -3,7 +3,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* The drawing: it spreads across the page like ink, then moves when you touch it. */
 (function ink() {
-  const box = $('.ink'), img = $('img', box), cv = $('canvas', box);
+  const box = $('.ink'); if (!box) return;
+  const img = $('img', box), cv = $('canvas', box);
   const gl = !calm && cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
   if (!gl) return;
   const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
@@ -56,7 +57,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* The rocket climbs as you read. It glides after the page and leans as it goes. */
 (function rocket() {
-  const r = $('.rocket'), off = $('.off'); let at = 0, goal = 0, tilt = 0, on = false, room = 0, dark = [0, 0];
+  const r = $('.rocket'), off = $('.off'); if (!r) return; let at = 0, goal = 0, tilt = 0, on = false, room = 0, dark = [0, 0];
   const measure = () => { room = innerHeight - r.offsetHeight - 90; const b = off.getBoundingClientRect(); dark = [b.top + scrollY, b.bottom + scrollY]; aim(); };
   function step() {
     const d = goal - at; at += d * (calm ? 1 : .085); tilt += ((calm ? 0 : Math.max(-16, Math.min(16, d * 90))) - tilt) * .12;
@@ -80,19 +81,23 @@ if (!calm) {
 
 $$('.compare').forEach(c => $('input', c).addEventListener('input', e => c.style.setProperty('--at', e.target.value + '%')));
 
-const film = $('video');
-if (calm) film.controls = true;
-else new IntersectionObserver(([x]) => x.isIntersecting ? film.play().catch(() => { film.controls = true; }) : film.pause(), { threshold: .25 }).observe(film);
+$$('video').forEach(film => {
+  if (calm) { film.controls = true; return; }
+  new IntersectionObserver(([x]) => x.isIntersecting ? film.play().catch(() => { film.controls = true; }) : film.pause(), { threshold: .1 }).observe(film);
+});
+
+/* The whole project is a link, not only its name. */
+$$('.job').forEach(j => { const a = $('h3 a', j); j.addEventListener('click', e => { if (e.target.closest('a,input,button') || String(getSelection())) return; e.metaKey || e.ctrlKey ? open(a.href, '_blank') : a.click(); }); });
 
 const big = $('.big');
 $$('.wall button').forEach(b => b.addEventListener('click', () => { const i = $('img', b), o = $('img', big); o.src = i.src; o.alt = i.alt; big.showModal(); }));
-big.addEventListener('click', e => { if (e.target === big) big.close(); });
+if (big) big.addEventListener('click', e => { if (e.target === big) big.close(); });
 
 /* Writing only appears when it is switched on in admin.html and something is published. */
-fetch('content/writing.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+fetch(new URL('content/writing.json', document.currentScript?.src || $('script[src$="script.js"]').src), { cache: 'no-cache' }).then(r => r.json()).then(d => {
   const posts = d.show ? d.posts.filter(p => p.published) : [];
   if (!posts.length) return;
-  posts.sort((a, b) => b.date.localeCompare(a.date)).forEach(p => {
+  if ($('.posts')) posts.sort((a, b) => b.date.localeCompare(a.date)).forEach(p => {
     const el = (t, x) => { const n = document.createElement(t); if (x) n.textContent = x; return n; };
     const art = el('article'), box = el('div'), when = el('time', new Date(p.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
     when.dateTime = p.date; const parts = p.text.trim().split(/\n\s*\n/); box.append(el('h3', p.title), el('p', parts[0]));

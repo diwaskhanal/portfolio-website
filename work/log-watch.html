@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>log-watch, by Diwas Khanal</title>
+<meta name="description" content="Reads server logs and spots attacks while they happen.">
+<meta name="theme-color" content="#e5e6e3">
+<link rel="canonical" href="https://diwaskhanal.com.np/work/log-watch.html">
+<link rel="icon" href="../assets/art/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page">
+<header class="top">
+  <a class="mark" href="../#top">Diwas Khanal</a>
+  <nav aria-label="Main">
+    <a href="../#work">Work</a>
+    <a href="../#posters">Posters</a>
+    <a href="../#ink">Ink</a>
+    <a href="../#writing" data-writing hidden>Writing</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <img class="stamp" src="../assets/art/tile-rain.webp" alt="">
+    <div><h1>log-watch</h1><p class="lead">Reads server logs and spots attacks while they happen.</p>
+    <p class="go"><a class="btn" href="https://github.com/diwaskhanal/log-watch">See the code</a> <span class="with">Python, with nothing else to install</span></p></div>
+  </div>
+  <div class="shot film"><video src="../assets/work/log-demo.mp4" poster="../assets/work/log.webp" muted loop playsinline controls preload="metadata" aria-label="A short film of log-watch"></video></div>
+  <div class="tell"><section><h2>What it does</h2><p>It understands SSH logins, web servers, PostgreSQL and Odoo. It catches password guessing, scanning and injection, and sends an alert. It only watches: it never blocks anyone.</p></section><section><h2>How well it works</h2><p>I made 20 days of sample logs with every attack labelled. It found all 520 clear attacks, and 81 of 160 that were slow, small or hidden on purpose. There were about four false alarms a day.</p></section><section><h2>What it misses</h2><p>Very slow page scans and some disguised injections get past it. The README lists them, because a security tool should say what it cannot see.</p></section></div>
+  <div class="pics"><figure><div class="shot"><img loading=lazy src="../assets/work/log.webp" width="1100" height="715" alt="The dashboard, with three weeks of alerts"></div><figcaption>The dashboard, with three weeks of alerts</figcaption></figure><figure><div class="shot"><img loading=lazy src="../assets/work/log-report.webp" width="1131" height="971" alt="A report made from the sample logs"></div><figcaption>A report made from the sample logs</figcaption></figure></div>
+  <p class="with note">All attacks and logs shown here are made up.</p>
+  <nav class="next" aria-label="More projects"><a href="../#work">All my work</a><a class="on" href="old-scanner-rescue.html"><span>Next</span><b>Old Scanner Rescue</b><img src="../assets/art/tile-bands.webp" alt=""></a></nav>
+</main>
+<script src="../script.js" defer></script>
+</body>
+</html>
