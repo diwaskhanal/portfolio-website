@@ -4,6 +4,7 @@ const TAKEN = ['index', 'about', 'contact', 'admin', 'projects', 'preview', 'pag
 const LOOKS = { blog: 'Blog: dates and first lines', poems: 'Poems: big type, lines kept', music: 'Music: play from the list', page: 'Plain page' };
 const START = [['Blog', 'blog', ''], ['Poetry', 'poems', ''], ['Music', 'music', ''], ['', 'page', '']];
 let data, saved = '', base = null, live = [], files = {}, at = { page: null, item: null };
+const read = j => new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g, '')), c => c.charCodeAt(0))), tidy = t => JSON.stringify(JSON.parse(t), null, 2) + '\n';   // base = what the site said when this work began
 const json = () => JSON.stringify(data, null, 2) + '\n', dirty = () => json() !== saved, say = t => { $('#say').textContent = t; };
 function h(tag, props, ...kids) { const n = document.createElement(tag); for (const [k, v] of Object.entries(props || {})) k in n ? n[k] = v : n.setAttribute(k, v); n.append(...kids.flat(9).filter(x => x || x === 0)); return n; }
 const slugify = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
@@ -71,14 +72,14 @@ $('#save').onclick = async () => {
   const api = async (path, body, method) => { const r = await fetch(REPO + path, { method: method || (body ? 'POST' : 'GET'), cache: 'no-store', headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json' }, body: body && JSON.stringify(body) }); if (!r.ok) throw r.status; return r.json(); };
   try {
     const head = (await api('git/ref/heads/main')).object.sha, tree = (await api('git/commits/' + head)).tree.sha, now = await api(`contents/${FILE}?ref=${head}`);
-    if (base && now.sha !== base) throw 'changed';
-    const before = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(now.content.replace(/\s/g, '')), c => c.charCodeAt(0)))).pages.filter(p => p.published).map(p => p.slug);
+    if (tidy(read(now)) !== base) throw 'changed';
+    const before = JSON.parse(read(now)).pages.filter(p => p.published).map(p => p.slug);
     const shell = await (await fetch('content/page-template.html', { cache: 'no-store' })).text(), out = [{ path: FILE, mode: '100644', type: 'blob', content: text }], shown = data.pages.filter(p => p.published);
     for (const p of shown) out.push({ path: p.slug + '.html', mode: '100644', type: 'blob', content: shell.replace(/__(TITLE|INTRO|SLUG)__/g, (_, k) => esc({ TITLE: p.title, INTRO: p.intro || `${p.title}, by Diwas Khanal`, SLUG: p.slug }[k])) });
     for (const s of before) if (!shown.some(p => p.slug === s) && !TAKEN.includes(s)) out.push({ path: s + '.html', mode: '100644', type: 'blob', sha: null });
     for (const [path, content] of Object.entries(sent)) if (text.includes(path)) out.push({ path, mode: '100644', type: 'blob', sha: (await api('git/blobs', { content, encoding: 'base64' })).sha });
     const t = await api('git/trees', { base_tree: tree, tree: out }), c = await api('git/commits', { message: 'Update my pages', tree: t.sha, parents: [head] }); await api('git/refs/heads/main', { sha: c.sha }, 'PATCH');
-    base = (await api(`contents/${FILE}?ref=${c.sha}`)).sha; saved = text; live = shown.map(p => p.slug); for (const k of Object.keys(sent)) delete files[k]; keep(); if (!dirty()) say('Saved. Your site updates in a minute or two.');
+    base = saved = text; live = shown.map(p => p.slug); for (const k of Object.keys(sent)) delete files[k]; keep(); if (!dirty()) say('Saved. Your site updates in a minute or two.');
   } catch (e) {
     $('#save').disabled = false;
     say(e === 'changed' || e === 409 || e === 422 ? 'Your site was changed somewhere else since you opened this. Copy anything new you wrote, then press Throw away my changes and reload.' : e === 401 || e === 403 || e === 404 ? "GitHub didn't accept that key. Check that it is for portfolio-website, with Contents set to Read and write." : "Couldn't save. Your work is still here. Check your internet and try again.");
@@ -87,9 +88,9 @@ $('#save').onclick = async () => {
 addEventListener('beforeunload', e => { if (Object.keys(files).length) e.preventDefault(); });
 (async () => {
   try {   // ask GitHub first: the site itself can be a few minutes behind
-    try { const r = await fetch(REPO + 'contents/' + FILE, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) throw 0; const j = await r.json(); base = j.sha; saved = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g, '')), c => c.charCodeAt(0))); }
+    try { const r = await fetch(REPO + 'contents/' + FILE, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) throw 0; saved = read(await r.json()); }
     catch { saved = await (await fetch(FILE, { cache: 'no-store' })).text(); }
-    data = JSON.parse(saved); saved = json(); live = data.pages.filter(p => p.published).map(p => p.slug);
+    data = JSON.parse(saved); base = saved = json(); live = data.pages.filter(p => p.published).map(p => p.slug);
     const mine = localStorage.getItem('desk'); let lost = 0;
     if (mine && localStorage.getItem('desk-dirty')) {
       data = JSON.parse(mine); base = localStorage.getItem('desk-base') || base;   // files that were picked but never saved don't survive a reload
