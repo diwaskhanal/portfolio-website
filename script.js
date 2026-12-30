@@ -93,16 +93,32 @@ const big = $('.big');
 $$('.wall button').forEach(b => b.addEventListener('click', () => { const i = $('img', b), o = $('img', big); o.src = i.src; o.alt = i.alt; big.showModal(); }));
 if (big) big.addEventListener('click', e => { if (e.target === big) big.close(); });
 
-/* Writing only appears when it is switched on in admin.html and something is published. */
-fetch(new URL('content/writing.json', document.currentScript?.src || $('script[src$="script.js"]').src), { cache: 'no-cache' }).then(r => r.json()).then(d => {
-  const posts = d.show ? d.posts.filter(p => p.published) : [];
-  if (!posts.length) return;
-  if ($('.posts')) posts.sort((a, b) => b.date.localeCompare(a.date)).forEach(p => {
-    const el = (t, x) => { const n = document.createElement(t); if (x) n.textContent = x; return n; };
-    const art = el('article'), box = el('div'), when = el('time', new Date(p.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
-    when.dateTime = p.date; const parts = p.text.trim().split(/\n\s*\n/); box.append(el('h3', p.title), el('p', parts[0]));
-    if (parts.length > 1) { const m = el('details'); m.append(el('summary', 'Read the rest'), ...parts.slice(1).map(x => el('p', x))); box.append(m); }
-    art.append(when, box); $('.posts').append(art);
-  });
-  $$('[data-writing]').forEach(n => { n.hidden = false; });
+/* Pages made in admin.html: they join the menu and the Notebook on the front page. */
+const home = new URL('.', document.currentScript?.src || $('script[src$="script.js"]').src);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const ART = { blog: 'tile-zigzag', poems: 'ladder', music: 'phones', page: 'tile-fan' };
+const drafts = new URLSearchParams(location.search).has('p') && location.pathname.includes('preview') ? JSON.parse(localStorage.getItem('desk') || 'null') : null;
+const site = drafts ? Promise.resolve(drafts) : fetch(new URL('content/site.json', home), { cache: 'no-cache' }).then(r => r.json());
+site.then(d => {
+  const pages = d.pages.filter(p => p.published), about = $('nav a[href$="about.html"]'), here = document.body.dataset.page;
+  pages.filter(p => p.menu).forEach(p => { const a = el('a', p.title); a.href = new URL(p.slug + '.html', home); if (p.slug === here) a.setAttribute('aria-current', 'page'); about?.before(a); });
+  const rooms = $('.rooms');
+  if (rooms && pages.length) {
+    pages.forEach(p => { const li = el('li'), a = el('a'), i = el('img'), n = (p.items || []).filter(x => x.published).sort((x, y) => y.date.localeCompare(x.date))[0]; a.href = p.slug + '.html'; i.src = `assets/art/${ART[p.look] || ART.page}.webp`; i.alt = ''; a.append(i, el('b', p.title), el('span', p.intro), el('i', n && `Newest: ${n.title}`)); li.append(a); rooms.append(li); });
+    $('#notebook').hidden = false;
+  }
+  const bio = $('#bio'); if (bio && d.about?.trim()) bio.replaceChildren(...d.about.trim().split(/\n\s*\n/).map(x => el('p', x)));
 }).catch(() => {});
+
+/* The contact form. With a form key it sends an email; without one it opens the visitor's own mail app. */
+$('#write')?.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, said = $('.said', f), v = new FormData(f), key = (await site.catch(() => null))?.formKey;
+  if (!key) {
+    location.href = `mailto:diwaskhanal@pm.me?subject=${encodeURIComponent('Hello from ' + v.get('name'))}&body=${encodeURIComponent(v.get('message') + '\n\n' + v.get('name') + '\n' + v.get('email'))}`;
+    said.textContent = 'Your mail app should open with the message ready to send. If it doesn\'t, write to diwaskhanal@pm.me.'; return;
+  }
+  const b = $('button', f); b.disabled = true; said.textContent = 'Sending...'; v.set('access_key', key); v.set('subject', 'Portfolio message from ' + v.get('name')); v.set('from_name', 'Portfolio');
+  try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: v, headers: { Accept: 'application/json' } }), a = await r.json(); if (!a.success) throw 0; f.reset(); said.textContent = "Sent. Thank you, I'll write back."; }
+  catch { said.textContent = "It didn't send. Your message is still here, so try again, or write to diwaskhanal@pm.me."; }
+  b.disabled = false;
+});

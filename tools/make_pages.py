@@ -65,7 +65,7 @@ def size(f):
     if b[12:16] == b'VP8X': return tuple(int.from_bytes(b[i:i+3], 'little') + 1 for i in (24, 27))
     n = int.from_bytes(b[21:25], 'little'); return (n & 0x3fff) + 1, (n >> 14 & 0x3fff) + 1
 e = html.escape
-top = re.search(r'<header class="top">.*?</header>', (ROOT / 'index.html').read_text(), re.S)[0].replace('href="#', 'href="../#').replace(' data-writing', ' data-writing')
+top = re.search(r'<header class="top">.*?</header>', (ROOT / 'index.html').read_text(), re.S)[0].replace('href="#', 'href="../#').replace('href="about', 'href="../about').replace('href="contact', 'href="../contact')
 def img(f, alt, lazy=True):
     w, h = size(f); return f'<img {"loading=lazy " if lazy else ""}src="../assets/work/{f}" width="{w}" height="{h}" alt="{e(alt)}">'
 for i, p in enumerate(P):
