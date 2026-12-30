@@ -4,58 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Diwas Khanal</title>
-<meta name="description" content="Final-year computer science student in Kathmandu. Web apps, the systems that keep them running, and pen drawings.">
+<meta name="description" content="Final-year computer science student in Kathmandu. Web apps, the systems that keep them running, and posters.">
 <meta name="theme-color" content="#e5e6e3">
 <link rel="canonical" href="https://diwaskhanal.com.np/about.html">
 <meta property="og:title" content="About Diwas Khanal">
-<meta property="og:description" content="Final-year computer science student in Kathmandu. Web apps, the systems that keep them running, and pen drawings.">
+<meta property="og:description" content="Final-year computer science student in Kathmandu. Web apps, the systems that keep them running, and posters.">
 <meta property="og:image" content="https://diwaskhanal.com.np/assets/art/share.jpg">
 <link rel="icon" href="assets/art/icon.png">
+<link rel="preload" href="assets/fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="page me">
+<body class="page">
+<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="mark" href="./#top">Diwas Khanal</a>
-  <nav aria-label="Main">
-    <a href="./#work">Work</a>
-    <a href="./#posters">Posters</a>
-    <a href="./#ink">Ink</a>
-    <a href="about.html" aria-current="page">About</a>
-    <a href="contact.html">Contact</a>
+  <a class="mark" href="./">Diwas Khanal</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="work.html" data-show="work">Work</a>
+    <a href="posters.html" data-show="posters">Posters</a>
+    <a href="about.html" data-show="about" aria-current=page>About</a>
+    <a href="contact.html" data-show="contact">Contact</a>
   </nav>
 </header>
-<main>
-  <div class="who">
-    <div>
-      <h1>About me</h1>
-      <div class="bio" id="bio">
-      <p>I'm Diwas, a final-year computer science student in Kathmandu.</p>
-      <p>I build web apps, and the systems that keep them running: the tests, the releases, the backups, and the alerts when something breaks.</p>
-      <p>Most of my projects start with a real problem. Old Scanner Rescue exists because an old scanner wouldn't work with a new Mac, and there were boxes of family photos to save.</p>
-      <p>Away from the keyboard I draw with a pen and make posters. Every pattern on this site is a scan of one of those drawings.</p>
-      </div>
-      <p class="go"><a class="btn" href="contact.html">Write to me</a> <a href="./#work">See my work</a></p>
-    </div>
-    <img class="sheet" src="assets/art/ink-small.webp" srcset="assets/art/ink-small.webp 900w, assets/art/ink.webp 1700w" sizes="(max-width: 800px) 100vw, 45vw" width="900" height="806" alt="My ink drawing: black shapes, stars and small patterns, with a few red marks">
+<main id="main">
+  <h1>About me</h1>
+  <div class="me">
+    <div class="bio" id="bio"><p>I'm Diwas, a final-year computer science student in Kathmandu.</p><p>I build web apps, and the systems that keep them running: the tests, the releases, the backups, and the alerts when something breaks.</p><p>Most of my projects start with a real problem. Old Scanner Rescue exists because an old scanner wouldn't work with a new Mac, and there were boxes of family photos to save.</p><p>Away from the keyboard I draw with a pen and make posters. Every pattern on this site is a scan of one of those drawings.</p></div>
+    <aside class="now">
+      <h2>Right now</h2>
+      <dl>
+        <div><dt>Studying</dt><dd>B.Sc. CSIT, final year, St. Lawrence College</dd></div>
+        <div><dt>Working on</dt><dd><a href="work/fleet-ops.html">Fleet Ops</a>, built with Odoo 19</dd></div>
+        <div><dt>Based in</dt><dd>Kathmandu, Nepal</dd></div>
+      </dl>
+      <a class="btn" href="contact.html" data-show="contact">Contact me</a>
+    </aside>
   </div>
-  <section class="about sofar">
+  <img class="strip" src="assets/art/ink-small.webp" srcset="assets/art/ink-small.webp 900w, assets/art/ink.webp 1700w" sizes="100vw" width="900" height="806" alt="A pen drawing by Diwas: black shapes, stars and small patterns, with a few red marks">
+  <section class="line">
     <h2>So far</h2>
-    <dl>
-      <div><dt>2026</dt><dd><b>Web development internship</b> Building with Odoo 19.</dd></div>
-      <div><dt>2025 to 2026</dt><dd><b>President, Lawrence IT Club</b> Ran workshops and events at St. Lawrence College.</dd></div>
-      <div><dt>2025</dt><dd><b>Linux system administration</b> 40 hours of hands-on training at Wepro Technology.</dd></div>
-      <div><dt>Until 2027</dt><dd><b>B.Sc. CSIT, Tribhuvan University</b> Final year, at St. Lawrence College, Kathmandu.</dd></div>
-    </dl>
+    <ol>
+      <li><span>2026</span><div><h3>Web development internship</h3><p>Building with Odoo 19.</p></div></li>
+      <li><span>2025 to 2026</span><div><h3>President, Lawrence IT Club</h3><p>Ran workshops and events at St. Lawrence College.</p></div></li>
+      <li><span>2025</span><div><h3>Linux system administration</h3><p>40 hours of hands-on training at Wepro Technology.</p></div></li>
+      <li><span>Until 2027</span><div><h3>B.Sc. CSIT, Tribhuvan University</h3><p>Final year, at St. Lawrence College, Kathmandu.</p></div></li>
+    </ol>
   </section>
-  <section class="about">
+  <section class="line">
     <h2>What I use</h2>
-    <dl>
-      <div><dt>Web apps</dt><dd>Python, Odoo, PostgreSQL, JavaScript, React</dd></div>
-      <div><dt>Keeping them running</dt><dd>Linux, Docker, GitHub Actions, Prometheus, Grafana</dd></div>
-      <div><dt>On paper</dt><dd>A black pen, a navy one and a red one</dd></div>
-    </dl>
+    <div class="uses">
+      <div><h3>Web apps</h3><p>Python, Odoo, PostgreSQL, JavaScript, React</p></div>
+      <div><h3>Keeping them running</h3><p>Linux, Docker, GitHub Actions, Prometheus, Grafana</p></div>
+    </div>
   </section>
 </main>
+<footer class="foot">
+  <div class="cols">
+    <div class="sum"><p class="name">Diwas Khanal</p><p>Web apps, the systems that keep them running, and posters. Based in Kathmandu, Nepal.</p></div>
+    <div><h2>Pages</h2><ul class="pages"><li><a href="./">Home</a></li><li data-show="work"><a href="work.html">Work</a></li><li data-show="posters"><a href="posters.html">Posters</a></li><li data-show="about"><a href="about.html">About</a></li><li data-show="contact"><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></li><li><a href="https://github.com/diwaskhanal">GitHub</a></li><li><a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></li></ul></div>
+    <img src="assets/art/ufo.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <p class="base"><span>© 2026 Diwas Khanal</span> <a href="#main">Back to the top</a></p>
+</footer>
 <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
-<title>My desk</title><link rel="icon" href="assets/art/icon.png"><link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Admin</title><link rel="icon" href="assets/art/icon.png"><link rel="stylesheet" href="style.css">
 <style>main{max-width:860px;margin:auto;padding:50px var(--pad) 150px}h1{font-size:4.6rem;line-height:.8;margin:0 0 .3em;padding:0;-webkit-text-stroke:0;overflow-wrap:anywhere}h2{font-size:2.3rem;line-height:.95;margin:46px 0 14px}
 label{display:block;font-weight:600;margin-top:20px}label small,.hint{display:block;font-weight:400;color:var(--soft);font-size:.95rem}
 input:not([type=checkbox]),textarea,select{display:block;width:100%;font:inherit;font-weight:400;color:inherit;background:var(--sheet);border:1px solid #84858a;border-radius:4px;padding:11px 12px;margin-top:6px}textarea{min-height:110px;resize:vertical}textarea.tall{min-height:340px}
 .sw{display:flex;gap:12px;align-items:center}.sw input{width:22px;height:22px;accent-color:var(--navy);margin:0;flex:none}
 ul{list-style:none;padding:0;border-top:2px solid var(--ink)}li button{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;text-align:left;padding:15px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0}li b{font:800 1.6rem/1 Darker,sans-serif}li small{color:var(--soft)}
 button{font:600 1rem Hanken,sans-serif;border:1px solid var(--ink);background:none;color:inherit;border-radius:4px;padding:10px 16px;cursor:pointer}button:hover{color:var(--navy);border-color:var(--navy)}button.btn{background:var(--ink);color:var(--paper)}button.btn:hover{background:var(--navy);color:#fff}button:disabled{opacity:.5}.bad{color:var(--red)}
+.list li{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.list b{flex:1 1 170px}.list .sw{margin:0;font-weight:500}.list button{display:inline-block;width:auto;padding:6px 12px;border:1px solid var(--line);border-radius:4px;font-size:.9rem}.list img{width:46px;height:58px;object-fit:cover;border-radius:3px}.list input[type=text]{flex:1 1 170px;width:auto;margin:0}.jump{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}h2{scroll-margin-top:20px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 20px}
 .bar{position:fixed;inset:auto 0 0;background:var(--sheet);border-top:1px solid var(--line);z-index:9}.bar div{max-width:860px;margin:auto;padding:14px var(--pad);display:flex;gap:16px;align-items:center;justify-content:space-between}#say{font-weight:600}
 details{margin-top:30px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}</style></head>

@@ -6,14 +6,16 @@ My portfolio. Plain HTML, CSS and JavaScript, with nothing to install or build. 
 
 | File | What it is |
 |---|---|
-| `index.html` | All the words and projects |
+| `tools/make_pages.py` | Makes every page below except the admin. Change the words here, then run it |
+| `index.html` | Home |
+| `work.html`, `posters.html` | Every project, and every poster |
 | `style.css` | Colours, type and layout |
 | `script.js` | The moving ink, the rocket and the small interactions |
-| `work/` | A page for every project. Made by `tools/make_pages.py`, so change the words there |
+| `work/` | A page for every project |
 | `about.html`, `contact.html` | About me, and the contact form |
-| `admin.html` | My desk: make pages for a blog, poetry or music, and edit the About page and the form |
-| `page.js` | Shows the pages made on the desk |
-| `content/` | What the desk saves (`site.json`) and the empty page it copies |
+| `admin.html` | The admin: choose what shows, add posters, and write a blog, poetry or music |
+| `page.js` | Shows the pages made in the admin |
+| `content/` | What the admin saves (`site.json`) and the empty page it copies |
 | `assets/` | Art, posters, project pictures and fonts |
 
 To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.

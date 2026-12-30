@@ -7,21 +7,28 @@
 <meta name="description" content="A diary of the films you watch, in your terminal.">
 <meta name="theme-color" content="#e5e6e3">
 <link rel="canonical" href="https://diwaskhanal.com.np/work/movielog.html">
+<meta property="og:title" content="MovieLog, by Diwas Khanal">
+<meta property="og:description" content="A diary of the films you watch, in your terminal.">
+<meta property="og:image" content="https://diwaskhanal.com.np/assets/art/share.jpg">
 <link rel="icon" href="../assets/art/icon.png">
+<link rel="preload" href="../assets/fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
+<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="mark" href="../#top">Diwas Khanal</a>
-  <nav aria-label="Main">
-    <a href="../#work">Work</a>
-    <a href="../#posters">Posters</a>
-    <a href="../#ink">Ink</a>
-    <a href="../about.html">About</a>
-    <a href="../contact.html">Contact</a>
+  <a class="mark" href="../">Diwas Khanal</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="../work.html" data-show="work" aria-current=page>Work</a>
+    <a href="../posters.html" data-show="posters">Posters</a>
+    <a href="../about.html" data-show="about">About</a>
+    <a href="../contact.html" data-show="contact">Contact</a>
   </nav>
 </header>
-<main>
+<main id="main">
+  <p class="crumb"><a href="../work.html">All work</a></p>
   <div class="intro">
     <img class="stamp" src="../assets/art/tile-spiral.webp" alt="">
     <div><h1>MovieLog</h1><p class="lead">A diary of the films you watch, in your terminal.</p>
@@ -35,8 +42,17 @@ Your personal movie logger. (2 movies loaded)
   4.  Search Your Collection
   q.  Quit</pre>
   <div class="tell"><section><h2>What it does</h2><p>Type a title and pick the film. The director, cast, genres and length are filled in for you, and you add a rating and notes.</p></section><section><h2>Files you own</h2><p>Every film is one plain text file. You can read, edit or move your collection without this program.</p></section></div>
-  <nav class="next" aria-label="More projects"><a href="../#work">All my work</a><a class="on" href="video-streamer.html"><span>Next</span><b>Video streamer</b><img src="../assets/art/tile-blocks.webp" alt=""></a></nav>
+  <nav class="next" aria-label="More projects"><a href="../work.html">All my work</a><a class="on" href="video-streamer.html"><span>Next</span><b>Video streamer</b><img src="../assets/art/tile-blocks.webp" alt=""></a></nav>
 </main>
+<footer class="foot">
+  <div class="cols">
+    <div class="sum"><p class="name">Diwas Khanal</p><p>Web apps, the systems that keep them running, and posters. Based in Kathmandu, Nepal.</p></div>
+    <div><h2>Pages</h2><ul class="pages"><li><a href="../">Home</a></li><li data-show="work"><a href="../work.html">Work</a></li><li data-show="posters"><a href="../posters.html">Posters</a></li><li data-show="about"><a href="../about.html">About</a></li><li data-show="contact"><a href="../contact.html">Contact</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></li><li><a href="https://github.com/diwaskhanal">GitHub</a></li><li><a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></li></ul></div>
+    <img src="../assets/art/ufo.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <p class="base"><span>© 2026 Diwas Khanal</span> <a href="#main">Back to the top</a></p>
+</footer>
 <script src="../script.js" defer></script>
 </body>
 </html>

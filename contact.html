@@ -3,47 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Write to Diwas Khanal</title>
-<meta name="description" content="Send Diwas Khanal a message about work, a project or a drawing.">
+<title>Contact Diwas Khanal</title>
+<meta name="description" content="Send Diwas Khanal a message about work, a project or a poster.">
 <meta name="theme-color" content="#e5e6e3">
 <link rel="canonical" href="https://diwaskhanal.com.np/contact.html">
-<meta property="og:title" content="Write to Diwas Khanal">
-<meta property="og:description" content="Send Diwas Khanal a message about work, a project or a drawing.">
+<meta property="og:title" content="Contact Diwas Khanal">
+<meta property="og:description" content="Send Diwas Khanal a message about work, a project or a poster.">
 <meta property="og:image" content="https://diwaskhanal.com.np/assets/art/share.jpg">
 <link rel="icon" href="assets/art/icon.png">
+<link rel="preload" href="assets/fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
+<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="mark" href="./#top">Diwas Khanal</a>
-  <nav aria-label="Main">
-    <a href="./#work">Work</a>
-    <a href="./#posters">Posters</a>
-    <a href="./#ink">Ink</a>
-    <a href="about.html">About</a>
-    <a href="contact.html" aria-current="page">Contact</a>
+  <a class="mark" href="./">Diwas Khanal</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="work.html" data-show="work">Work</a>
+    <a href="posters.html" data-show="posters">Posters</a>
+    <a href="about.html" data-show="about">About</a>
+    <a href="contact.html" data-show="contact" aria-current=page>Contact</a>
   </nav>
 </header>
-<main>
+<main id="main">
   <div class="reach">
     <div class="side">
-      <h1>Say hello</h1>
-      <p class="lead">About work, a project, or something you saw here.</p>
-      <p class="or">Or write to me directly</p>
-      <p><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></p>
-      <p class="links"><a href="https://github.com/diwaskhanal">GitHub</a> <a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></p>
-      <img class="ufo" src="assets/art/ufo.webp" alt="" aria-hidden="true">
+      <h1>Contact</h1>
+      <p class="lead">Have a job, a project or a question? Fill in the form and I'll write back.</p>
+      <ul class="ways">
+        <li><span>Email</span><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a> <button type="button" class="copy" data-copy="diwaskhanal@pm.me">Copy</button></li>
+        <li><span>GitHub</span><a href="https://github.com/diwaskhanal">github.com/diwaskhanal</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/diwaskhanal">linkedin.com/in/diwaskhanal</a></li>
+        <li><span>Place</span>Kathmandu, Nepal</li>
+      </ul>
     </div>
     <form class="write" id="write">
-      <label>Your name<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Your email<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
-      <label>Message<textarea name="message" rows="8" maxlength="5000" required></textarea></label>
+      <h2>Send me a message</h2>
+      <div class="pair">
+        <label>Name<input type="text" name="name" autocomplete="name" maxlength="100" placeholder="Your name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" placeholder="you@example.com" required></label>
+      </div>
+      <fieldset><legend>What is it about?</legend>
+        <label><input type="radio" name="about" value="A job" checked><span>A job</span></label>
+        <label><input type="radio" name="about" value="A project"><span>A project</span></label>
+        <label><input type="radio" name="about" value="A poster"><span>A poster</span></label>
+        <label><input type="radio" name="about" value="Something else"><span>Something else</span></label>
+      </fieldset>
+      <label>Message<textarea name="message" rows="7" maxlength="5000" placeholder="Write your message here" required></textarea></label>
       <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn">Send</button>
+      <button class="btn">Send message</button>
       <p class="said" role="status"></p>
     </form>
   </div>
 </main>
+<footer class="foot">
+  <div class="cols">
+    <div class="sum"><p class="name">Diwas Khanal</p><p>Web apps, the systems that keep them running, and posters. Based in Kathmandu, Nepal.</p></div>
+    <div><h2>Pages</h2><ul class="pages"><li><a href="./">Home</a></li><li data-show="work"><a href="work.html">Work</a></li><li data-show="posters"><a href="posters.html">Posters</a></li><li data-show="about"><a href="about.html">About</a></li><li data-show="contact"><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></li><li><a href="https://github.com/diwaskhanal">GitHub</a></li><li><a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></li></ul></div>
+    <img src="assets/art/ufo.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <p class="base"><span>© 2026 Diwas Khanal</span> <a href="#main">Back to the top</a></p>
+</footer>
 <script src="script.js" defer></script>
 </body>
 </html>

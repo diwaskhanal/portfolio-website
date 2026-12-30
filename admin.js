@@ -1,6 +1,6 @@
-/* My desk: make pages, fill them, and save everything to GitHub as one change. Work is kept in this browser until it is saved. */
+/* Admin: choose what shows, make pages, fill them, and save everything to GitHub as one change. Work is kept in this browser until it is saved. */
 const $ = q => document.querySelector(q), REPO = 'https://api.github.com/repos/diwaskhanal/portfolio-website/', FILE = 'content/site.json';
-const TAKEN = ['index', 'about', 'contact', 'admin', 'projects', 'preview', 'page', 'work', 'assets', 'content', 'tools', '404', 'readme'];
+const TAKEN = ['index', 'about', 'contact', 'posters', 'admin', 'projects', 'preview', 'page', 'work', 'assets', 'content', 'tools', '404', 'readme'];
 const LOOKS = { blog: 'Blog: dates and first lines', poems: 'Poems: big type, lines kept', music: 'Music: play from the list', page: 'Plain page' };
 const START = [['Blog', 'blog', ''], ['Poetry', 'poems', ''], ['Music', 'music', ''], ['', 'page', '']];
 let data, saved = '', base = null, live = [], files = {}, at = { page: null, item: null };
@@ -15,25 +15,37 @@ const field = (o, k, label, small, how = {}) => h('label', null, label, small &&
 const box = (o, k, label) => h('label', { className: 'sw' }, h('input', { type: 'checkbox', checked: !!o[k], onchange: e => { o[k] = e.target.checked; keep(); } }), label);
 const go = (page, item) => { at = { page, item }; draw(); scrollTo(0, 0); };
 
-function upload(item, k, label, small, accept, max) {
+function upload(item, k, label, small, accept, max, then) {
   const now = h('span'), show = () => now.replaceChildren(...(item[k] ? [item[k].split('/').pop() + ' ', h('button', { type: 'button', onclick: () => { delete files[item[k]]; item[k] = ''; keep(); show(); } }, 'Take it out')] : [])); show();
   return h('label', null, label, h('small', null, small), h('input', { type: 'file', accept, onchange: async e => {
     const f = e.target.files[0]; if (!f) return; if (f.size > max * 1048576) { e.target.value = ''; return say(`That file is too big. Use one under ${max} MB.`); }
     const dot = f.name.lastIndexOf('.'), path = `assets/uploads/${Date.now().toString(36)}-${slugify(f.name.slice(0, dot)) || 'file'}${f.name.slice(dot).toLowerCase().replace(/[^.a-z0-9]/g, '')}`;
     const b = new Uint8Array(await f.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
-    delete files[item[k]]; files[path] = btoa(s); item[k] = path; keep(); show();
+    delete files[item[k]]; files[path] = btoa(s); item[k] = path; keep(); show(); then?.(f.name.slice(0, dot).replace(/[-_]+/g, ' ').trim() || 'New poster');
   } }), now);
 }
 
 function front() {
+  const fresh = { file: '' };
   const add = ([title, look, intro]) => { const name = unique(title || 'New page', data.pages.map(p => p.title)); const p = { slug: unique(slugify(name), [...TAKEN, ...data.pages.map(x => x.slug)]), title: name, intro, look, menu: true, published: false, text: '', items: [] }; data.pages.push(p); keep(); go(p); };
-  return [h('h1', null, 'My desk'),
-    h('h2', null, 'My pages'), data.pages.length ? h('ul', null, data.pages.map(p => h('li', null, h('button', { onclick: () => go(p) }, h('b', null, p.title), h('small', null, `${p.published ? 'On my site' : 'Hidden'}, ${p.items.length} ${p.items.length === 1 ? 'piece' : 'pieces'}`))))) : h('p', { className: 'hint' }, 'No pages yet. Pick one to start with.'),
-    h('div', { className: 'row' }, START.map(s => h('button', { onclick: () => add(s) }, s[0] ? `Add ${s[0].toLowerCase()}` : 'Add an empty page'))),
-    h('h2', null, 'About me'), field(data, 'about', 'The words at the top of your About page', 'Leave an empty line between paragraphs.', { tag: 'textarea', props: { className: 'tall' } }),
-    h('h2', null, 'Contact form'), field(data, 'formKey', 'Form key', 'With a key, messages arrive in your email. Without one, the form opens the visitor\'s own mail app.', { props: { type: 'text', autocomplete: 'off', spellcheck: false } }),
+  const sw = (o, k, label, name) => h('label', { className: 'sw' }, h('input', { type: 'checkbox', checked: !!o[k], ariaLabel: `${name}: ${label}`, onchange: e => { o[k] = e.target.checked; keep(); } }), label);
+  const up = (list, i, done, name) => h('button', { ariaLabel: `Move ${name} up`, disabled: !i, onclick: () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; done?.(list); keep(); const y = scrollY; draw(); scrollTo(0, y); } }, 'Move up');
+  const parts = [['work', 'Work'], ['posters', 'Posters'], ['about', 'About'], ['contact', 'Contact'], ['notebook', 'Notebook, the list of your own pages on the home page']], jobs = Object.entries(data.projects);
+  return [h('h1', null, 'Admin'), h('p', { className: 'hint' }, 'Change something, then press Put it on my site at the bottom. Nothing changes on your site before that.'),
+    h('div', { className: 'jump' }, [['What shows', 's1'], ['My pages', 's2'], ['Projects', 's3'], ['Posters', 's4'], ['About me', 's5'], ['Contact form', 's6'], ['Saving', 's7']].map(([t, id]) => h('a', { href: '#' + id }, t))),
+    h('h2', { id: 's1' }, 'What shows'), h('p', { className: 'hint' }, 'Turn a part off and it leaves the menu, the home page and the footer.'), h('div', null, parts.map(([k, t]) => box(data.show, k, t))),
+    h('h2', { id: 's2' }, 'My pages'), h('p', { className: 'hint' }, 'Your blog, poetry, music, or anything else. Open one to write in it.'),
+    data.pages.length > 0 && h('ul', { className: 'list' }, data.pages.map(p => h('li', null, h('b', null, p.title), h('small', null, `${p.items.length} ${p.items.length === 1 ? 'piece' : 'pieces'}`), sw(p, 'published', 'Show', p.title), h('button', { ariaLabel: `Open ${p.title}`, onclick: () => go(p) }, 'Open')))),
+    h('div', { className: 'row' }, START.filter(s => !data.pages.some(p => p.title === s[0])).map(s => h('button', { onclick: () => add(s) }, s[0] ? `Add ${s[0].toLowerCase()}` : 'Add an empty page'))),
+    h('h2', { id: 's3' }, 'Projects'), h('p', { className: 'hint' }, 'Show puts it on the Work page. Home page puts it on the first page too; four look best there.'),
+    h('ul', { className: 'list' }, jobs.map(([k, p], i) => h('li', null, h('b', null, p.name), sw(p, 'show', 'Show', p.name), sw(p, 'home', 'Home page', p.name), up(jobs, i, l => { data.projects = Object.fromEntries(l); }, p.name)))),
+    h('h2', { id: 's4' }, 'Posters'), h('p', { className: 'hint' }, 'Three look best on the home page.'),
+    h('ul', { className: 'list' }, data.posters.map((p, i) => h('li', null, h('img', { src: files[p.file] ? `data:image/${p.file.split('.').pop().replace('jpg', 'jpeg')};base64,${files[p.file]}` : p.file, alt: '' }), h('input', { type: 'text', value: p.title, ariaLabel: 'Name of the poster', oninput: e => { p.title = e.target.value; keep(); } }), sw(p, 'show', 'Show', p.title), sw(p, 'home', 'Home page', p.title), up(data.posters, i, null, p.title), h('button', { className: 'bad', onclick: () => { if (confirm(`Take "${p.title}" off your site?`)) { data.posters.splice(i, 1); delete files[p.file]; keep(); const y = scrollY; draw(); scrollTo(0, y); } } }, 'Remove')))),
+    upload(fresh, 'file', 'Add a poster', 'A picture under 5 MB.', 'image/png,image/jpeg,image/webp', 5, name => { data.posters.unshift({ file: fresh.file, title: name, show: true, home: false }); keep(); draw(); $('#s4').scrollIntoView(); }),
+    h('h2', { id: 's5' }, 'About me'), field(data, 'about', 'The words at the top of your About page', 'Leave an empty line between paragraphs.', { tag: 'textarea', props: { className: 'tall' } }),
+    h('h2', { id: 's6' }, 'Contact form'), field(data, 'formKey', 'Form key', 'With a key, messages arrive in your email. Without one, the form opens the visitor\'s own mail app.', { props: { type: 'text', autocomplete: 'off', spellcheck: false } }),
     h('details', null, h('summary', null, 'How to get a form key'), h('p', null, 'Open web3forms.com, type the email that should get the messages, and they send you a key. Paste it here. The key is not a secret: it can only send messages to you. Messages pass through Web3Forms on their way.')),
-    h('h2', null, 'Saving'), h('label', null, 'GitHub key', h('small', null, 'Only needed to put changes on your site. It is forgotten when you close this tab.'), h('input', { type: 'password', id: 'key', autocomplete: 'off', value: sessionStorage.getItem('gh') || '', oninput: e => sessionStorage.setItem('gh', e.target.value.trim()) })),
+    h('h2', { id: 's7' }, 'Saving'), h('label', null, 'GitHub key', h('small', null, 'Only needed to put changes on your site. It is forgotten when you close this tab.'), h('input', { type: 'password', id: 'key', autocomplete: 'off', value: sessionStorage.getItem('gh') || '', oninput: e => sessionStorage.setItem('gh', e.target.value.trim()) })),
     h('details', null, h('summary', null, 'How to get a GitHub key'), h('p', null, 'On GitHub, open Settings, Developer settings, Fine-grained tokens. Make one for the repository portfolio-website only, with Contents set to Read and write. Without the key, nobody can change your site from here.'), h('p', null, 'Hidden pages and drafts don\'t show on your site, but once saved they can be seen in the public repository. Don\'t save secrets.')),
     dirty() && h('div', { className: 'row' }, h('button', { className: 'bad', onclick: () => { if (!confirm('Throw away everything you changed since the last save?')) return; data = JSON.parse(saved); files = {}; keep(); go(null); } }, 'Throw away my changes'))];
 }
@@ -41,7 +53,7 @@ function page(p) {
   const wasLive = live.includes(p.slug);
   const addr = h('input', { type: 'text', value: p.slug, onchange: e => { const s = slugify(e.target.value); if (!s || TAKEN.includes(s) || data.pages.some(x => x !== p && x.slug === s)) { e.target.value = p.slug; return say('That address is taken. Try another one.'); } p.slug = e.target.value = s; own = true; keep(); } }); let own = wasLive || p.slug !== slugify(p.title);
   const add = () => { const i = { slug: '', title: '', date: today(), text: '', link: '', picture: '', pictureText: '', sound: '', published: true }; p.items.unshift(i); go(p, i); };
-  return [h('p', null, h('button', { onclick: () => go(null) }, 'Back to my pages')), h('h1', { style: 'margin-top:.4em' }, p.title || 'New page'),
+  return [h('p', null, h('button', { onclick: () => go(null) }, 'Back to admin')), h('h1', { style: 'margin-top:.4em' }, p.title || 'New page'),
     h('div', null, box(p, 'published', 'Show this page on my site'), box(p, 'menu', 'Put it in the menu')),
     h('div', { className: 'row' }, h('button', { onclick: () => preview(p) }, 'Preview')),
     h('h2', null, 'Pieces'), p.items.length > 0 && h('ul', null, [...p.items].sort((a, b) => b.date.localeCompare(a.date)).map(i => h('li', null, h('button', { onclick: () => go(p, i) }, h('b', null, i.title || 'No title yet'), h('small', null, `${i.date}${i.published ? '' : ', draft'}`))))), h('div', { className: 'row' }, h('button', { className: 'btn', onclick: add }, p.look === 'poems' ? 'Add a poem' : p.look === 'music' ? 'Add music' : p.look === 'blog' ? 'Write a post' : 'Add a piece')),
@@ -68,6 +80,7 @@ const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 $('#save').onclick = async () => {
   const key = sessionStorage.getItem('gh'); if (!key) { go(null); $('#key').focus(); return say('Paste your GitHub key first.'); }
   const bare = data.pages.find(p => !p.title.trim()) || data.pages.find(p => p.items.some(i => !i.title.trim())); if (bare) { go(bare, bare.items.find(i => !i.title.trim())); return say('Give this a title first.'); }
+  for (const p of data.posters) if (!p.title.trim()) p.title = 'Poster';
   name(); const text = json(), sent = { ...files }; $('#save').disabled = true; say('Saving...');
   const api = async (path, body, method) => { const r = await fetch(REPO + path, { method: method || (body ? 'POST' : 'GET'), cache: 'no-store', headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json' }, body: body && JSON.stringify(body) }); if (!r.ok) throw r.status; return r.json(); };
   try {
@@ -93,7 +106,8 @@ addEventListener('beforeunload', e => { if (Object.keys(files).length) e.prevent
     data = JSON.parse(saved); base = saved = json(); live = data.pages.filter(p => p.published).map(p => p.slug);
     const mine = localStorage.getItem('desk'); let lost = 0;
     if (mine && localStorage.getItem('desk-dirty')) {
-      data = JSON.parse(mine); base = localStorage.getItem('desk-base') || base;   // files that were picked but never saved don't survive a reload
+      data = { ...JSON.parse(saved), ...JSON.parse(mine) }; base = localStorage.getItem('desk-base') || base;   // files that were picked but never saved don't survive a reload
+      data.posters = data.posters.filter(p => saved.includes(p.file) || !++lost);
       for (const p of data.pages) for (const i of p.items) for (const k of ['picture', 'sound']) if (i[k] && !saved.includes(i[k])) { i[k] = ''; lost++; }
     }
     draw(); keep(); if (dirty()) say(lost ? 'Your unsaved words are back. Pick your pictures and sounds again.' : 'Your unsaved work from last time is back.');

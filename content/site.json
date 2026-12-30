@@ -1,5 +1,134 @@
 {
+  "show": {
+    "work": true,
+    "posters": true,
+    "notebook": true,
+    "about": true,
+    "contact": true
+  },
   "about": "I'm Diwas, a final-year computer science student in Kathmandu.\n\nI build web apps, and the systems that keep them running: the tests, the releases, the backups, and the alerts when something breaks.\n\nMost of my projects start with a real problem. Old Scanner Rescue exists because an old scanner wouldn't work with a new Mac, and there were boxes of family photos to save.\n\nAway from the keyboard I draw with a pen and make posters. Every pattern on this site is a scan of one of those drawings.",
   "formKey": "",
-  "pages": []
+  "projects": {
+    "fleet-ops": {
+      "name": "Fleet Ops",
+      "show": true,
+      "home": true
+    },
+    "pipeline": {
+      "name": "Fleet Ops pipeline",
+      "show": true,
+      "home": false
+    },
+    "log-watch": {
+      "name": "log-watch",
+      "show": true,
+      "home": true
+    },
+    "old-scanner-rescue": {
+      "name": "Old Scanner Rescue",
+      "show": true,
+      "home": true
+    },
+    "futsalktm": {
+      "name": "FutsalKTM",
+      "show": true,
+      "home": true
+    },
+    "movielog": {
+      "name": "MovieLog",
+      "show": true,
+      "home": false
+    },
+    "video-streamer": {
+      "name": "Video streamer",
+      "show": true,
+      "home": false
+    },
+    "shopeasy": {
+      "name": "ShopEasy",
+      "show": true,
+      "home": false
+    },
+    "dotfiles": {
+      "name": "dotfiles",
+      "show": true,
+      "home": false
+    }
+  },
+  "posters": [
+    {
+      "file": "assets/posters/phase.webp",
+      "title": "Phase Through",
+      "show": true,
+      "home": true
+    },
+    {
+      "file": "assets/posters/kathmandu.webp",
+      "title": "Kathmandu",
+      "show": true,
+      "home": true
+    },
+    {
+      "file": "assets/posters/three.webp",
+      "title": "Three",
+      "show": true,
+      "home": true
+    },
+    {
+      "file": "assets/posters/mahrez.webp",
+      "title": "Riyad Mahrez",
+      "show": true,
+      "home": false
+    },
+    {
+      "file": "assets/posters/angles.webp",
+      "title": "Angles",
+      "show": true,
+      "home": false
+    },
+    {
+      "file": "assets/posters/air.webp",
+      "title": "Walk on Air",
+      "show": true,
+      "home": false
+    },
+    {
+      "file": "assets/posters/soda.webp",
+      "title": "Beat the Sun",
+      "show": true,
+      "home": false
+    }
+  ],
+  "pages": [
+    {
+      "slug": "blog",
+      "title": "Blog",
+      "intro": "",
+      "look": "blog",
+      "menu": true,
+      "published": false,
+      "text": "",
+      "items": []
+    },
+    {
+      "slug": "poetry",
+      "title": "Poetry",
+      "intro": "",
+      "look": "poems",
+      "menu": true,
+      "published": false,
+      "text": "",
+      "items": []
+    },
+    {
+      "slug": "music",
+      "title": "Music",
+      "intro": "",
+      "look": "music",
+      "menu": true,
+      "published": false,
+      "text": "",
+      "items": []
+    }
+  ]
 }

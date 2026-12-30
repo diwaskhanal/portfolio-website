@@ -1,6 +1,6 @@
 /* Shows a page made in admin.html: a blog, poems, music or a plain page. */
 (() => {
-  const q = new URLSearchParams(location.search), slug = document.body.dataset.page || q.get('p'), room = $('#room');
+  const q = new URLSearchParams(location.search), slug = document.body.dataset.page || q.get('p'), room = $('#main');
   const day = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const link = (item) => { const u = new URL(location.href); u.hash = ''; item ? u.searchParams.set('read', item.slug) : u.searchParams.delete('read'); return u.href; };
   const web = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x : null; } catch { return null; } };

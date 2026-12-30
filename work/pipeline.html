@@ -7,21 +7,28 @@
 <meta name="description" content="Everything needed to test, release, watch and back up Fleet Ops.">
 <meta name="theme-color" content="#e5e6e3">
 <link rel="canonical" href="https://diwaskhanal.com.np/work/pipeline.html">
+<meta property="og:title" content="Fleet Ops pipeline, by Diwas Khanal">
+<meta property="og:description" content="Everything needed to test, release, watch and back up Fleet Ops.">
+<meta property="og:image" content="https://diwaskhanal.com.np/assets/art/share.jpg">
 <link rel="icon" href="../assets/art/icon.png">
+<link rel="preload" href="../assets/fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
+<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="mark" href="../#top">Diwas Khanal</a>
-  <nav aria-label="Main">
-    <a href="../#work">Work</a>
-    <a href="../#posters">Posters</a>
-    <a href="../#ink">Ink</a>
-    <a href="../about.html">About</a>
-    <a href="../contact.html">Contact</a>
+  <a class="mark" href="../">Diwas Khanal</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="../work.html" data-show="work" aria-current=page>Work</a>
+    <a href="../posters.html" data-show="posters">Posters</a>
+    <a href="../about.html" data-show="about">About</a>
+    <a href="../contact.html" data-show="contact">Contact</a>
   </nav>
 </header>
-<main>
+<main id="main">
+  <p class="crumb"><a href="../work.html">All work</a></p>
   <div class="intro">
     <img class="stamp" src="../assets/art/tile-chips.webp" alt="">
     <div><h1>Fleet Ops pipeline</h1><p class="lead">Everything needed to test, release, watch and back up Fleet Ops.</p>
@@ -30,8 +37,17 @@
   <div class="shot"><img src="../assets/work/pipe.webp" width="1600" height="1000" alt="Fleet Ops pipeline"></div>
   <div class="tell"><section><h2>Releases that undo themselves</h2><p>A backup is taken first. Then the new version starts, and a script opens the real pages to see if they work. If they do not, the old version and the backup are put back.</p></section><section><h2>Backups that are proven</h2><p>A backup you never tried is only a hope. The drill restores the newest one into a new database, opens it with Odoo and compares every uploaded file.</p></section><section><h2>Tests before anything ships</h2><p>All 202 Fleet Ops tests run on the exact image that will be released, followed by a scan for known security holes.</p></section></div>
   <p class="with note">The red in the picture is real: it shows visitors who got the &quot;back soon&quot; page during four test releases in a row.</p>
-  <nav class="next" aria-label="More projects"><a href="../#work">All my work</a><a class="on" href="log-watch.html"><span>Next</span><b>log-watch</b><img src="../assets/art/tile-rain.webp" alt=""></a></nav>
+  <nav class="next" aria-label="More projects"><a href="../work.html">All my work</a><a class="on" href="log-watch.html"><span>Next</span><b>log-watch</b><img src="../assets/art/tile-rain.webp" alt=""></a></nav>
 </main>
+<footer class="foot">
+  <div class="cols">
+    <div class="sum"><p class="name">Diwas Khanal</p><p>Web apps, the systems that keep them running, and posters. Based in Kathmandu, Nepal.</p></div>
+    <div><h2>Pages</h2><ul class="pages"><li><a href="../">Home</a></li><li data-show="work"><a href="../work.html">Work</a></li><li data-show="posters"><a href="../posters.html">Posters</a></li><li data-show="about"><a href="../about.html">About</a></li><li data-show="contact"><a href="../contact.html">Contact</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></li><li><a href="https://github.com/diwaskhanal">GitHub</a></li><li><a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></li></ul></div>
+    <img src="../assets/art/ufo.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <p class="base"><span>© 2026 Diwas Khanal</span> <a href="#main">Back to the top</a></p>
+</footer>
 <script src="../script.js" defer></script>
 </body>
 </html>

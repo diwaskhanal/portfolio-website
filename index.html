@@ -3,35 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diwas Khanal: web apps, servers and ink</title>
+<title>Diwas Khanal: web apps, servers and posters</title>
 <meta name="description" content="Diwas Khanal builds web apps and the systems that keep them running. Final-year computer science student in Kathmandu, Nepal.">
 <meta name="theme-color" content="#e5e6e3">
-<meta property="og:title" content="Diwas Khanal">
-<meta property="og:description" content="Web apps, the systems that keep them running, and ink drawings.">
+<link rel="canonical" href="https://diwaskhanal.com.np/">
+<meta property="og:title" content="Diwas Khanal: web apps, servers and posters">
+<meta property="og:description" content="Diwas Khanal builds web apps and the systems that keep them running. Final-year computer science student in Kathmandu, Nepal.">
 <meta property="og:image" content="https://diwaskhanal.com.np/assets/art/share.jpg">
-<meta property="og:url" content="https://diwaskhanal.com.np/">
 <link rel="icon" href="assets/art/icon.png">
 <link rel="preload" href="assets/fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<a class="skip" href="#work">Skip to my work</a>
-
+<body class="front">
+<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="mark" href="#top">Diwas Khanal</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#posters">Posters</a>
-    <a href="#ink">Ink</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
+  <a class="mark" href="./">Diwas Khanal</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="work.html" data-show="work">Work</a>
+    <a href="posters.html" data-show="posters">Posters</a>
+    <a href="about.html" data-show="about">About</a>
+    <a href="contact.html" data-show="contact">Contact</a>
   </nav>
 </header>
-
 <img class="rocket" src="assets/art/rocket.webp" alt="" aria-hidden="true">
-
-<main id="top">
+<main id="main">
   <section class="hero">
     <div class="ink" aria-hidden="true">
       <img src="assets/art/ink.webp" srcset="assets/art/ink-small.webp 900w, assets/art/ink.webp 1700w" sizes="(max-width: 800px) 100vw, 65vw" alt="">
@@ -40,121 +37,113 @@
     <div class="hello">
       <h1>Diwas<br>Khanal</h1>
       <p>I build web apps, and the systems that keep them running. I'm a final-year computer science student in Kathmandu.</p>
-      <p class="go"><a class="btn" href="#work">See my work</a> <a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></p>
+      <p class="go"><a class="btn" href="work.html" data-show="work">See my work</a> <a href="contact.html" data-show="contact">Contact me</a></p>
     </div>
   </section>
-
-  <section class="work" id="work">
-    <h2>Work</h2>
-
-    <article class="job wide">
-      <div class="shot"><video src="assets/work/fleet.mp4" poster="assets/work/fleet-overview.webp" muted loop playsinline preload="none" aria-label="A short film of Fleet Ops: a booking, the approval, the live map and the driver's phone"></video></div>
-      <div class="say">
-        <img class="tile" src="assets/art/tile-burst.webp" alt="">
-        <div>
-          <h3><a href="work/fleet-ops.html">Fleet Ops</a></h3>
-          <p>A website for transport companies. Customers book online, the office plans the trip, drivers deliver with their phone, and the invoice is ready at the end. Many companies share one installation without seeing each other.</p>
-          <p class="with">Odoo 19, Python, PostgreSQL, Docker</p>
-          <p class="more" aria-hidden="true">See how it works</p>
-        </div>
-      </div>
+  <section class="part" data-show="work">
+    <div class="head"><h2>Work</h2><a class="all" href="work.html">See all my work</a></div>
+    <div class="cards home">
+    <article class="card" data-p="fleet-ops">
+      <div class="shot"><img loading=lazy src="assets/work/fleet-overview.webp" width="1440" height="900" alt="Fleet Ops"></div>
+      <h3><a href="work/fleet-ops.html">Fleet Ops</a></h3>
+      <p>A website for transport companies: book online, plan the trip, deliver, send the invoice.</p>
+      <p class="with">Odoo 19, Python, PostgreSQL, Docker</p>
     </article>
-
-    <article class="job left">
-      <div class="shot"><img loading="lazy" src="assets/work/pipe.webp" width="1600" height="1000" alt="Monitoring dashboard with site status, visitors and page load time"></div>
-      <div class="say">
-        <img class="tile" src="assets/art/tile-chips.webp" alt="">
-        <div>
-          <h3><a href="work/pipeline.html">Fleet Ops pipeline</a></h3>
-          <p>Tests, releases and watches the app above. If a new version doesn't work, it goes back by itself. The backups are proven by restoring them.</p>
-          <p class="with">GitHub Actions, Docker, Prometheus, Grafana</p>
-          <p class="more" aria-hidden="true">See how it works</p>
-        </div>
-      </div>
+    <article class="card" data-p="pipeline" hidden>
+      <div class="shot"><img loading=lazy src="assets/work/pipe.webp" width="1600" height="1000" alt="Fleet Ops pipeline"></div>
+      <h3><a href="work/pipeline.html">Fleet Ops pipeline</a></h3>
+      <p>Tests, releases, watches and backs up Fleet Ops. A bad release undoes itself.</p>
+      <p class="with">GitHub Actions, Docker, Caddy, Prometheus, Grafana</p>
     </article>
-
-    <article class="job right">
-      <div class="shot"><video src="assets/work/log-demo.mp4" poster="assets/work/log.webp" muted loop playsinline preload="none" aria-label="A short film: log-watch catches a made-up password attack"></video></div>
-      <div class="say">
-        <img class="tile" src="assets/art/tile-rain.webp" alt="">
-        <div>
-          <h3><a href="work/log-watch.html">log-watch</a></h3>
-          <p>Reads server logs and spots attacks while they happen: password guessing, scanning, injection. I measured how much it catches, and the README says what it misses.</p>
-          <p class="with">Python, with nothing else to install</p>
-          <p class="more" aria-hidden="true">Watch it catch an attack</p>
-        </div>
-      </div>
+    <article class="card" data-p="log-watch">
+      <div class="shot"><img loading=lazy src="assets/work/log-report.webp" width="1131" height="971" alt="log-watch"></div>
+      <h3><a href="work/log-watch.html">log-watch</a></h3>
+      <p>Reads server logs and spots attacks while they happen.</p>
+      <p class="with">Python, with nothing else to install</p>
     </article>
-
-    <article class="job wide scan">
-      <div class="shot compare" style="--at:50%">
-        <img loading="lazy" src="assets/work/scan-after.webp" width="620" height="374" alt="A sample picture after repair, with strong colours">
-        <img loading="lazy" class="before" src="assets/work/scan-before.webp" width="620" height="374" alt="The same picture before, faded and dusty">
-        <input type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
-      </div>
-      <div class="say">
-        <img class="tile" src="assets/art/tile-bands.webp" alt="">
-        <div>
-          <h3><a href="work/old-scanner-rescue.html">Old Scanner Rescue</a></h3>
-          <p>Gets an unsupported scanner working on a new Mac, to save boxes of family photos. It finds every photo on the glass, cuts it out, turns it upright and repairs the faded ones.</p>
-          <p class="with">Python, macOS</p>
-          <p class="more" aria-hidden="true">Watch it scan</p>
-        </div>
-      </div>
+    <article class="card" data-p="old-scanner-rescue">
+      <div class="shot"><video src="assets/work/scan-demo.mp4" muted loop playsinline preload="metadata" aria-label="A short film of Old Scanner Rescue"></video></div>
+      <h3><a href="work/old-scanner-rescue.html">Old Scanner Rescue</a></h3>
+      <p>Gets an unsupported scanner working again, then finds, cuts and repairs every old photo.</p>
+      <p class="with">Python, macOS</p>
     </article>
-
-    <h3 class="also">Smaller things</h3>
-    <ul class="small">
-      <li><a href="work/futsalktm.html"><img src="assets/art/tile-stars.webp" alt=""><b>FutsalKTM</b><span>Find and book futsal courts around the Kathmandu Valley</span><i>React, Supabase</i></a></li>
-      <li><a href="work/movielog.html"><img src="assets/art/tile-spiral.webp" alt=""><b>MovieLog</b><span>A film diary in the terminal, kept as plain text</span><i>Python</i></a></li>
-      <li><a href="work/video-streamer.html"><img src="assets/art/tile-blocks.webp" alt=""><b>Video streamer</b><span>A server that sends video to many players at once</span><i>Java, MySQL</i></a></li>
-      <li><a href="work/shopeasy.html"><img src="assets/art/tile-weave.webp" alt=""><b>ShopEasy</b><span>A practice online shop with a cart and an admin page</span><i>PHP, MySQL</i></a></li>
-      <li><a href="work/dotfiles.html"><img src="assets/art/tile-herring.webp" alt=""><b>dotfiles</b><span>My terminal, the way I like it</span><i>Zsh, tmux</i></a></li>
-    </ul>
-  </section>
-
-  <section class="posters" id="posters">
-    <h2>Posters</h2>
-    <div class="wall" tabindex="0" role="group" aria-label="Posters, scroll sideways">
-      <button><img loading="lazy" src="assets/posters/kathmandu.webp" alt="Kathmandu, a black and white street map poster"></button>
-      <button><img loading="lazy" src="assets/posters/phase.webp" alt="Phase Through, a dark silhouette in profile with two swirls"></button>
-      <button><img loading="lazy" src="assets/posters/three.webp" alt="Typography study of a large broken number three in violet"></button>
-      <button><img loading="lazy" src="assets/posters/angles.webp" alt="Angles, flat shapes in bright colours on mint green"></button>
-      <button><img loading="lazy" src="assets/posters/mahrez.webp" alt="Riyad Mahrez, a football poster in light blue"></button>
+    <article class="card" data-p="futsalktm">
+      <div class="shot"><img loading=lazy src="assets/work/futsal.webp" width="1207" height="911" alt="FutsalKTM"></div>
+      <h3><a href="work/futsalktm.html">FutsalKTM</a></h3>
+      <p>Find and book futsal courts around the Kathmandu Valley.</p>
+      <p class="with">React, TypeScript, Supabase</p>
+    </article>
+    <article class="card" data-p="movielog" hidden>
+      <div class="shot"><pre aria-hidden="true">======= MOVIELOG CLI =======
+Your personal movie logger. (2 movies loaded)
+  1.  Log a New Movie
+  2.  Browse &#x27;To-Watch&#x27; List
+  3.  View Stats Dashboard
+  4.  Search Your Collection
+  q.  Quit</pre></div>
+      <h3><a href="work/movielog.html">MovieLog</a></h3>
+      <p>A film diary in the terminal, kept as plain text.</p>
+      <p class="with">Python, Markdown, TMDB</p>
+    </article>
+    <article class="card" data-p="video-streamer" hidden>
+      <div class="shot"><pre aria-hidden="true">VideoServer starting on port 5001...
+VideoServer is running. Waiting for client connections...</pre></div>
+      <h3><a href="work/video-streamer.html">Video streamer</a></h3>
+      <p>A server that sends video to many players at once.</p>
+      <p class="with">Java, JavaFX, MySQL</p>
+    </article>
+    <article class="card" data-p="shopeasy" hidden>
+      <div class="shot"><img class="art" loading="lazy" src="assets/art/tile-weave.webp" alt=""></div>
+      <h3><a href="work/shopeasy.html">ShopEasy</a></h3>
+      <p>A practice online shop with a cart and an admin page.</p>
+      <p class="with">PHP, MySQL, JavaScript</p>
+    </article>
+    <article class="card" data-p="dotfiles" hidden>
+      <div class="shot"><pre aria-hidden="true">Ctrl+A  |        split side by side
+Ctrl+A  -        split top and bottom
+Ctrl+A  h j k l  resize the pane
+Ctrl+A  m        zoom the pane, and back
+Ctrl+A  r        load the settings again</pre></div>
+      <h3><a href="work/dotfiles.html">dotfiles</a></h3>
+      <p>My terminal, the way I like it.</p>
+      <p class="with">Zsh, tmux, WezTerm, GNU Stow</p>
+    </article>
     </div>
   </section>
-
-  <section class="off" id="ink">
-    <div class="offsay">
-      <h2>Ink</h2>
-      <p>Every pattern on this site is a scan of a pen drawing. The big one opens the page, the little squares mark the projects, and the rocket beside you came off this burnt piece of paper.</p>
+  <section class="part" data-show="posters">
+    <div class="head"><h2>Posters</h2><a class="all" href="posters.html">See all posters</a></div>
+    <div class="wall home">
+    <button class="poster"><img loading="lazy" src="assets/posters/phase.webp" alt="Phase Through"><span>Phase Through</span></button>
+    <button class="poster"><img loading="lazy" src="assets/posters/kathmandu.webp" alt="Kathmandu"><span>Kathmandu</span></button>
+    <button class="poster"><img loading="lazy" src="assets/posters/three.webp" alt="Three"><span>Three</span></button>
+    <button class="poster" hidden><img loading="lazy" src="assets/posters/mahrez.webp" alt="Riyad Mahrez"><span>Riyad Mahrez</span></button>
+    <button class="poster" hidden><img loading="lazy" src="assets/posters/angles.webp" alt="Angles"><span>Angles</span></button>
+    <button class="poster" hidden><img loading="lazy" src="assets/posters/air.webp" alt="Walk on Air"><span>Walk on Air</span></button>
+    <button class="poster" hidden><img loading="lazy" src="assets/posters/soda.webp" alt="Beat the Sun"><span>Beat the Sun</span></button>
     </div>
-    <img class="burnt" loading="lazy" src="assets/art/burnt.webp" alt="A piece of burnt, stained paper covered in pen drawings: a rocket, a flying saucer, headphones, a ladder into a cloud">
   </section>
-
-  <section class="writing" id="notebook" hidden>
-    <h2>Notebook</h2>
+  <section class="part" id="notebook" hidden>
+    <div class="head"><h2>Notebook</h2></div>
     <ul class="rooms"></ul>
   </section>
-
-  <section class="about short" id="about">
+  <section class="part short" data-show="about">
     <h2>About</h2>
     <div>
-      <p class="lead">I'm a final-year student who builds web apps, runs servers and draws with a pen. Most of my projects start with a real problem.</p>
+      <p class="lead">I'm a final-year student who builds web apps, looks after servers and draws with a pen. Most of my projects start with a real problem.</p>
       <p class="go"><a class="btn" href="about.html">More about me</a></p>
     </div>
   </section>
-
-  <section class="contact" id="contact">
-    <img class="ufo" loading="lazy" src="assets/art/ufo.webp" alt="" aria-hidden="true">
-    <h2>Say hello</h2>
-    <p><a class="mail" href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></p>
-    <p class="go"><a class="btn" href="contact.html">Send me a message</a></p>
-    <p class="links"><a href="https://github.com/diwaskhanal">GitHub</a> <a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></p>
-  </section>
 </main>
-
-<dialog class="big"><form method="dialog"><button aria-label="Close">Close</button></form><img alt=""></dialog>
+<footer class="foot">
+  <div class="cols">
+    <div class="sum"><p class="name">Diwas Khanal</p><p>Web apps, the systems that keep them running, and posters. Based in Kathmandu, Nepal.</p></div>
+    <div><h2>Pages</h2><ul class="pages"><li><a href="./">Home</a></li><li data-show="work"><a href="work.html">Work</a></li><li data-show="posters"><a href="posters.html">Posters</a></li><li data-show="about"><a href="about.html">About</a></li><li data-show="contact"><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></li><li><a href="https://github.com/diwaskhanal">GitHub</a></li><li><a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></li></ul></div>
+    <img src="assets/art/ufo.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <p class="base"><span>© 2026 Diwas Khanal</span> <a href="#main">Back to the top</a></p>
+</footer>
 <script src="script.js" defer></script>
+<dialog class="big"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
 </body>
 </html>

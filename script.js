@@ -57,7 +57,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* The rocket climbs as you read. It glides after the page and leans as it goes. */
 (function rocket() {
-  const r = $('.rocket'), off = $('.off'); if (!r) return; let at = 0, goal = 0, tilt = 0, on = false, room = 0, dark = [0, 0];
+  const r = $('.rocket'), off = $('.foot'); if (!r) return; let at = 0, goal = 0, tilt = 0, on = false, room = 0, dark = [0, 0];
   const measure = () => { room = innerHeight - r.offsetHeight - 90; const b = off.getBoundingClientRect(); dark = [b.top + scrollY, b.bottom + scrollY]; aim(); };
   function step() {
     const d = goal - at; at += d * (calm ? 1 : .085); tilt += ((calm ? 0 : Math.max(-16, Math.min(16, d * 90))) - tilt) * .12;
@@ -76,7 +76,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Things settle into place the first time you reach them. */
 if (!calm) {
   const see = new IntersectionObserver(xs => xs.forEach(x => { if (x.isIntersecting) { x.target.classList.remove('wait'); see.unobserve(x.target); } }));
-  $$('.job .shot,.job .say,.small li,.wall button,.burnt,.offsay,.about dl div').forEach(n => { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('wait'); see.observe(n); } });
+  $$('.card,.poster').forEach(n => { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('wait'); see.observe(n); } });
 }
 
 $$('.compare').forEach(c => $('input', c).addEventListener('input', e => c.style.setProperty('--at', e.target.value + '%')));
@@ -86,38 +86,53 @@ $$('video').forEach(film => {
   new IntersectionObserver(([x]) => x.isIntersecting ? film.play().catch(() => { film.controls = true; }) : film.pause(), { threshold: .1 }).observe(film);
 });
 
-/* The whole project is a link, not only its name. */
-$$('.job').forEach(j => { const a = $('h3 a', j); j.addEventListener('click', e => { if (e.target.closest('a,input,button') || String(getSelection())) return; e.metaKey || e.ctrlKey ? open(a.href, '_blank') : a.click(); }); });
+/* Parts switched off in admin.html. The last answer is remembered, so nothing flashes. */
+function showOnly(on) { $$('[data-show]').forEach(n => { n.hidden = on[n.dataset.show] === false; }); const me = $('.top [aria-current][data-show]'); if (me?.hidden) location.replace($('.mark').href); }
+try { const on = JSON.parse(localStorage.getItem('show')); if (on) $$('[data-show]').forEach(n => { n.hidden = on[n.dataset.show] === false; }); } catch {}
+
+/* Header */
+const bar = $('.top'), burger = $('.burger'); const down = () => bar?.classList.toggle('down', scrollY > 8); addEventListener('scroll', down, { passive: true }); down();
+const fold = open => { bar.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; };
+burger?.addEventListener('click', () => fold(!bar.classList.contains('open'))); addEventListener('keydown', e => { if (e.key === 'Escape' && bar?.classList.contains('open')) { fold(false); burger.focus(); } });
 
 const big = $('.big');
-$$('.wall button').forEach(b => b.addEventListener('click', () => { const i = $('img', b), o = $('img', big); o.src = i.src; o.alt = i.alt; big.showModal(); }));
-if (big) big.addEventListener('click', e => { if (e.target === big) big.close(); });
+$('.wall')?.addEventListener('click', e => { const b = e.target.closest('.poster'); if (!b) return; const i = $('img', b), o = $('img', big); o.src = i.src; o.alt = i.alt; big.showModal(); });
+big?.addEventListener('click', e => { if (e.target === big) big.close(); });
+$$('.copy').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select it instead'; } setTimeout(() => { b.textContent = 'Copy'; }, 2000); }));
 
-/* Pages made in admin.html: they join the menu and the Notebook on the front page. */
+/* What shows is chosen in admin.html. Pages made there join the menu, the footer and the Notebook on the home page. */
 const home = new URL('.', document.currentScript?.src || $('script[src$="script.js"]').src);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const ART = { blog: 'tile-zigzag', poems: 'ladder', music: 'phones', page: 'tile-fan' };
 const drafts = new URLSearchParams(location.search).has('p') && location.pathname.includes('preview') ? JSON.parse(localStorage.getItem('desk') || 'null') : null;
 const site = drafts ? Promise.resolve(drafts) : fetch(new URL('content/site.json', home), { cache: 'no-cache' }).then(r => r.json());
 site.then(d => {
-  const pages = d.pages.filter(p => p.published), about = $('nav a[href$="about.html"]'), here = document.body.dataset.page;
-  pages.filter(p => p.menu).forEach(p => { const a = el('a', p.title); a.href = new URL(p.slug + '.html', home); if (p.slug === here) a.setAttribute('aria-current', 'page'); about?.before(a); });
+  const shown = d.show || {}, atHome = document.body.classList.contains('front');
+  showOnly(shown); try { localStorage.setItem('show', JSON.stringify(shown)); } catch {}
+  const row = $('.cards'); for (const k of Object.keys(d.projects || {})) { const n = $(`[data-p="${k}"]`); if (n) row.append(n); }
+  const next = $('.next .on'); if (next && d.projects?.[next.getAttribute('href').replace('.html', '')]?.show === false) next.hidden = true;
+  $$('[data-p]').forEach(n => { const c = d.projects?.[n.dataset.p]; if (c) n.hidden = !c.show || (atHome && !c.home); });
+  const wall = $('.wall'); if (wall && d.posters) wall.replaceChildren(...d.posters.filter(p => p.show && (!atHome || p.home)).map(p => { const b = el('button', '', 'poster'), i = el('img'); i.src = new URL(p.file, home); i.alt = p.title; i.loading = 'lazy'; b.append(i, el('span', p.title)); return b; }));
+  if (atHome) for (const q of ['.cards', '.wall']) if ($(q) && !$(`${q} > :not([hidden])`)) $(q).closest('.part').hidden = true;
+  const pages = shown.notebook === false ? [] : d.pages.filter(p => p.published), about = $('.top nav a[href$="about.html"]'), aboutFoot = $('.pages a[href$="about.html"]')?.parentElement, here = document.body.dataset.page;
+  pages.filter(p => p.menu).forEach(p => { const a = el('a', p.title); a.href = new URL(p.slug + '.html', home); if (p.slug === here) a.setAttribute('aria-current', 'page'); about?.before(a); const li = el('li'), f = a.cloneNode(true); f.removeAttribute('aria-current'); li.append(f); aboutFoot?.before(li); });
   const rooms = $('.rooms');
   if (rooms && pages.length) {
     pages.forEach(p => { const li = el('li'), a = el('a'), i = el('img'), n = (p.items || []).filter(x => x.published).sort((x, y) => y.date.localeCompare(x.date))[0]; a.href = p.slug + '.html'; i.src = `assets/art/${ART[p.look] || ART.page}.webp`; i.alt = ''; a.append(i, el('b', p.title), el('span', p.intro), el('i', n && `Newest: ${n.title}`)); li.append(a); rooms.append(li); });
     $('#notebook').hidden = false;
   }
   const bio = $('#bio'); if (bio && d.about?.trim()) bio.replaceChildren(...d.about.trim().split(/\n\s*\n/).map(x => el('p', x)));
-}).catch(() => {});
+}).catch(() => {}).finally(() => document.body.classList.add('set'));
+setTimeout(() => document.body.classList.add('set'), 1500);
 
 /* The contact form. With a form key it sends an email; without one it opens the visitor's own mail app. */
 $('#write')?.addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, said = $('.said', f), v = new FormData(f), key = (await site.catch(() => null))?.formKey;
   if (!key) {
-    location.href = `mailto:diwaskhanal@pm.me?subject=${encodeURIComponent('Hello from ' + v.get('name'))}&body=${encodeURIComponent(v.get('message') + '\n\n' + v.get('name') + '\n' + v.get('email'))}`;
+    location.href = `mailto:diwaskhanal@pm.me?subject=${encodeURIComponent(v.get('about') + ', from ' + v.get('name'))}&body=${encodeURIComponent(v.get('message') + '\n\n' + v.get('name') + '\n' + v.get('email'))}`;
     said.textContent = 'Your mail app should open with the message ready to send. If it doesn\'t, write to diwaskhanal@pm.me.'; return;
   }
-  const b = $('button', f); b.disabled = true; said.textContent = 'Sending...'; v.set('access_key', key); v.set('subject', 'Portfolio message from ' + v.get('name')); v.set('from_name', 'Portfolio');
+  const b = $('button', f); b.disabled = true; said.textContent = 'Sending...'; v.set('access_key', key); v.set('subject', `${v.get('about')}, from ${v.get('name')}`); v.set('from_name', 'Portfolio');
   try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: v, headers: { Accept: 'application/json' } }), a = await r.json(); if (!a.success) throw 0; f.reset(); said.textContent = "Sent. Thank you, I'll write back."; }
   catch { said.textContent = "It didn't send. Your message is still here, so try again, or write to diwaskhanal@pm.me."; }
   b.disabled = false;

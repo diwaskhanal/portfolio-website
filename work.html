@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work, by Diwas Khanal</title>
+<meta name="description" content="Every project by Diwas Khanal: web apps, servers, security and small tools.">
+<meta name="theme-color" content="#e5e6e3">
+<link rel="canonical" href="https://diwaskhanal.com.np/work.html">
+<meta property="og:title" content="Work, by Diwas Khanal">
+<meta property="og:description" content="Every project by Diwas Khanal: web apps, servers, security and small tools.">
+<meta property="og:image" content="https://diwaskhanal.com.np/assets/art/share.jpg">
+<link rel="icon" href="assets/art/icon.png">
+<link rel="preload" href="assets/fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="mark" href="./">Diwas Khanal</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="work.html" data-show="work" aria-current=page>Work</a>
+    <a href="posters.html" data-show="posters">Posters</a>
+    <a href="about.html" data-show="about">About</a>
+    <a href="contact.html" data-show="contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="head first"><h1>Work</h1><p class="lead">Everything I've built, the bigger projects first. Open one to see how it works.</p></div>
+  <div class="cards">
+    <article class="card" data-p="fleet-ops">
+      <div class="shot"><img loading=lazy src="assets/work/fleet-overview.webp" width="1440" height="900" alt="Fleet Ops"></div>
+      <h3><a href="work/fleet-ops.html">Fleet Ops</a></h3>
+      <p>A website for transport companies: book online, plan the trip, deliver, send the invoice.</p>
+      <p class="with">Odoo 19, Python, PostgreSQL, Docker</p>
+    </article>
+    <article class="card" data-p="pipeline">
+      <div class="shot"><img loading=lazy src="assets/work/pipe.webp" width="1600" height="1000" alt="Fleet Ops pipeline"></div>
+      <h3><a href="work/pipeline.html">Fleet Ops pipeline</a></h3>
+      <p>Tests, releases, watches and backs up Fleet Ops. A bad release undoes itself.</p>
+      <p class="with">GitHub Actions, Docker, Caddy, Prometheus, Grafana</p>
+    </article>
+    <article class="card" data-p="log-watch">
+      <div class="shot"><img loading=lazy src="assets/work/log-report.webp" width="1131" height="971" alt="log-watch"></div>
+      <h3><a href="work/log-watch.html">log-watch</a></h3>
+      <p>Reads server logs and spots attacks while they happen.</p>
+      <p class="with">Python, with nothing else to install</p>
+    </article>
+    <article class="card" data-p="old-scanner-rescue">
+      <div class="shot"><video src="assets/work/scan-demo.mp4" muted loop playsinline preload="metadata" aria-label="A short film of Old Scanner Rescue"></video></div>
+      <h3><a href="work/old-scanner-rescue.html">Old Scanner Rescue</a></h3>
+      <p>Gets an unsupported scanner working again, then finds, cuts and repairs every old photo.</p>
+      <p class="with">Python, macOS</p>
+    </article>
+    <article class="card" data-p="futsalktm">
+      <div class="shot"><img loading=lazy src="assets/work/futsal.webp" width="1207" height="911" alt="FutsalKTM"></div>
+      <h3><a href="work/futsalktm.html">FutsalKTM</a></h3>
+      <p>Find and book futsal courts around the Kathmandu Valley.</p>
+      <p class="with">React, TypeScript, Supabase</p>
+    </article>
+    <article class="card" data-p="movielog">
+      <div class="shot"><pre aria-hidden="true">======= MOVIELOG CLI =======
+Your personal movie logger. (2 movies loaded)
+  1.  Log a New Movie
+  2.  Browse &#x27;To-Watch&#x27; List
+  3.  View Stats Dashboard
+  4.  Search Your Collection
+  q.  Quit</pre></div>
+      <h3><a href="work/movielog.html">MovieLog</a></h3>
+      <p>A film diary in the terminal, kept as plain text.</p>
+      <p class="with">Python, Markdown, TMDB</p>
+    </article>
+    <article class="card" data-p="video-streamer">
+      <div class="shot"><pre aria-hidden="true">VideoServer starting on port 5001...
+VideoServer is running. Waiting for client connections...</pre></div>
+      <h3><a href="work/video-streamer.html">Video streamer</a></h3>
+      <p>A server that sends video to many players at once.</p>
+      <p class="with">Java, JavaFX, MySQL</p>
+    </article>
+    <article class="card" data-p="shopeasy">
+      <div class="shot"><img class="art" loading="lazy" src="assets/art/tile-weave.webp" alt=""></div>
+      <h3><a href="work/shopeasy.html">ShopEasy</a></h3>
+      <p>A practice online shop with a cart and an admin page.</p>
+      <p class="with">PHP, MySQL, JavaScript</p>
+    </article>
+    <article class="card" data-p="dotfiles">
+      <div class="shot"><pre aria-hidden="true">Ctrl+A  |        split side by side
+Ctrl+A  -        split top and bottom
+Ctrl+A  h j k l  resize the pane
+Ctrl+A  m        zoom the pane, and back
+Ctrl+A  r        load the settings again</pre></div>
+      <h3><a href="work/dotfiles.html">dotfiles</a></h3>
+      <p>My terminal, the way I like it.</p>
+      <p class="with">Zsh, tmux, WezTerm, GNU Stow</p>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="cols">
+    <div class="sum"><p class="name">Diwas Khanal</p><p>Web apps, the systems that keep them running, and posters. Based in Kathmandu, Nepal.</p></div>
+    <div><h2>Pages</h2><ul class="pages"><li><a href="./">Home</a></li><li data-show="work"><a href="work.html">Work</a></li><li data-show="posters"><a href="posters.html">Posters</a></li><li data-show="about"><a href="about.html">About</a></li><li data-show="contact"><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></li><li><a href="https://github.com/diwaskhanal">GitHub</a></li><li><a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></li></ul></div>
+    <img src="assets/art/ufo.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <p class="base"><span>© 2026 Diwas Khanal</span> <a href="#main">Back to the top</a></p>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
