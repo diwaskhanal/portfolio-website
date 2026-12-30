@@ -1,0 +1,88 @@
+const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* The drawing: it spreads across the page like ink, then moves when you touch it. */
+(function ink() {
+  const box = $('.ink'), img = $('img', box), cv = $('canvas', box);
+  const gl = !calm && cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+  if (!gl) return;
+  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 box,pic,m,d;uniform float s,push,time,edge;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  void main(){
+    vec2 px=vec2(v.x,1.-v.y)*box; vec2 q=px-m; float r=min(box.x,box.y)*.24, g=exp(-dot(q,q)/(r*r));
+    float a=n(px*.012+time*.25), b=n(px*.012+40.-time*.2);
+    px-=d*g*.9; px+=(vec2(a,b)-.5)*70.*g*push;
+    float k=max(box.x/pic.x,box.y/pic.y); vec2 u=(px-vec2(0.,(box.y-pic.y*k)*.4))/(pic*k);
+    vec3 c=texture2D(t,clamp(u,0.,1.)).rgb;
+    float dist=distance(u,vec2(.74,.52))+(n(u*9.)-.5)*.34+(n(u*38.)-.5)*.1;
+    float show=smoothstep(dist-.05,dist+.05,s*1.35-.12);
+    show*=smoothstep(0.,.014,v.x*edge-n(u*7.)*.2-n(u*30.)*.06+(1.-edge)*9.);
+    float dark=1.-min(c.r,min(c.g,c.b)); float al=smoothstep(.1,.72,dark)*show;
+    vec3 col=mix(vec3(.106,.106,.122),vec3(.725,.196,.149),smoothstep(.16,.4,c.r-c.g));
+    gl_FragColor=vec4(col*al,al);
+  }`;
+  const mk = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+  const pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), u = Object.fromEntries(['box', 'pic', 'm', 'd', 's', 'push', 'time', 'edge'].map(n => [n, U(n)]));
+  let w, h, start, busy = false, seen = true, mx = -999, my = -999, tx = -999, ty = -999, dx = 0, dy = 0, push = 0;
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 1.75); w = box.clientWidth; h = box.clientHeight; cv.width = w * k; cv.height = h * k; gl.viewport(0, 0, cv.width, cv.height); wake(); };
+  function draw(now) {
+    const s = Math.min(1, (now - start) / 2600), e = 1 - Math.pow(1 - s, 2.2);
+    const ox = mx, oy = my; mx += (tx - mx) * .16; my += (ty - my) * .16;
+    dx = dx * .9 + (mx - ox) * .55; dy = dy * .9 + (my - oy) * .55; push *= .972;
+    gl.uniform2f(u.box, w, h); gl.uniform2f(u.pic, img.naturalWidth, img.naturalHeight); gl.uniform2f(u.m, mx, my); gl.uniform2f(u.d, dx, dy);
+    gl.uniform1f(u.s, e); gl.uniform1f(u.edge, w < innerWidth - 2 ? 1 : 0); gl.uniform1f(u.push, push); gl.uniform1f(u.time, now / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    busy = seen && (s < 1 || push > .004 || Math.abs(dx) + Math.abs(dy) > .05);
+    if (busy) requestAnimationFrame(draw);
+  }
+  const wake = () => { if (start && !busy && seen) { busy = true; requestAnimationFrame(draw); } };
+  const go = () => {
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+    start = performance.now(); box.classList.add('live'); size();
+    new ResizeObserver(size).observe(box);
+    new IntersectionObserver(([x]) => { seen = x.isIntersecting; wake(); }).observe(box);
+    $('.hero').addEventListener('pointermove', x => { const b = box.getBoundingClientRect(); tx = x.clientX - b.left; ty = x.clientY - b.top; if (mx < -900) { mx = tx; my = ty; } push = Math.min(1, push + .06); wake(); });
+  };
+  cv.addEventListener('webglcontextlost', () => box.classList.remove('live'));
+  img.complete && img.naturalWidth ? go() : img.addEventListener('load', go, { once: true });
+})();
+
+/* The rocket climbs as you read. */
+(function rocket() {
+  const r = $('.rocket'); let wait = false;
+  const move = () => { wait = false; const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+    r.style.transform = `translateY(${-p * (innerHeight - r.offsetHeight - 90) - 14}px) rotate(32deg)`; r.style.opacity = scrollY > innerHeight * .5 ? 1 : 0;
+    const dark = $('.off').getBoundingClientRect(), y = r.getBoundingClientRect().top + 20; r.style.filter = dark.top < y && dark.bottom > y ? 'invert(1)' : ''; };
+  addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(move); } }, { passive: true }); addEventListener('resize', move); move();
+})();
+
+$$('.compare').forEach(c => $('input', c).addEventListener('input', e => c.style.setProperty('--at', e.target.value + '%')));
+
+const film = $('video');
+if (calm) film.controls = true;
+else new IntersectionObserver(([x]) => x.isIntersecting ? film.play().catch(() => { film.controls = true; }) : film.pause(), { threshold: .25 }).observe(film);
+
+const big = $('.big');
+$$('.wall button').forEach(b => b.addEventListener('click', () => { const i = $('img', b), o = $('img', big); o.src = i.src; o.alt = i.alt; big.showModal(); }));
+big.addEventListener('click', e => { if (e.target === big) big.close(); });
+
+/* Writing only appears when it is switched on in admin.html and something is published. */
+fetch('content/writing.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  const posts = d.show ? d.posts.filter(p => p.published) : [];
+  if (!posts.length) return;
+  posts.sort((a, b) => b.date.localeCompare(a.date)).forEach(p => {
+    const el = (t, x) => { const n = document.createElement(t); if (x) n.textContent = x; return n; };
+    const art = el('article'), box = el('div'), when = el('time', new Date(p.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+    when.dateTime = p.date; const parts = p.text.trim().split(/\n\s*\n/); box.append(el('h3', p.title), el('p', parts[0]));
+    if (parts.length > 1) { const m = el('details'); m.append(el('summary', 'Read the rest'), ...parts.slice(1).map(x => el('p', x))); box.append(m); }
+    art.append(when, box); $('.posts').append(art);
+  });
+  $$('[data-writing]').forEach(n => { n.hidden = false; });
+}).catch(() => {});

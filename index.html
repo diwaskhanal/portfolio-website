@@ -1,137 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diwas Khanal | Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
-  </head>
-  <body>
-    <header>
-      <nav>
-        <div class="left"><a href="index.html">Diwas Khanal</a></div>
-        <div class="right">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diwas Khanal: web apps, servers and ink</title>
+<meta name="description" content="Diwas Khanal builds web apps and the systems that keep them running. Final-year computer science student in Kathmandu, Nepal.">
+<meta name="theme-color" content="#e5e6e3">
+<meta property="og:title" content="Diwas Khanal">
+<meta property="og:description" content="Web apps, the systems that keep them running, and ink drawings.">
+<meta property="og:image" content="https://diwaskhanal.com.np/assets/art/share.jpg">
+<meta property="og:url" content="https://diwaskhanal.com.np/">
+<link rel="icon" href="assets/art/icon.png">
+<link rel="preload" href="assets/fonts/darker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+
+<header class="top">
+  <a class="mark" href="#top">Diwas Khanal</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#posters">Posters</a>
+    <a href="#ink">Ink</a>
+    <a href="#writing" data-writing hidden>Writing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<img class="rocket" src="assets/art/rocket.webp" alt="" aria-hidden="true">
+
+<main id="top">
+  <section class="hero">
+    <div class="ink" aria-hidden="true">
+      <img src="assets/art/ink.webp" srcset="assets/art/ink-small.webp 900w, assets/art/ink.webp 1700w" sizes="(max-width: 800px) 100vw, 65vw" alt="">
+      <canvas></canvas>
+    </div>
+    <div class="hello">
+      <h1>Diwas<br>Khanal</h1>
+      <p>I build web apps, and the systems that keep them running. I'm a final-year computer science student in Kathmandu.</p>
+      <p class="go"><a class="btn" href="#work">See my work</a> <a href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></p>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <h2>Work</h2>
+
+    <article class="job wide">
+      <div class="shot"><video src="assets/work/fleet.mp4" poster="assets/work/fleet-overview.webp" muted loop playsinline preload="none" aria-label="A short film of Fleet Ops: a booking, the approval, the live map and the driver's phone"></video></div>
+      <div class="say">
+        <img class="tile" src="assets/art/tile-burst.webp" alt="">
+        <div>
+          <h3><a href="https://github.com/diwaskhanal/fleetops">Fleet Ops</a></h3>
+          <p>A website for transport companies. Customers book online, the office plans the trip, drivers deliver with their phone, and the invoice is ready at the end. Many companies share one installation without seeing each other.</p>
+          <p class="with">Odoo 19, Python, PostgreSQL, Docker</p>
         </div>
-      </nav>
-    </header>
+      </div>
+    </article>
 
-    <main>
-        <section class="firstSection">
-            <div class="leftSection">
-                Hello, My name is<span class="text-purple"> Diwas Khanal</span>
-                    <div>I am a Passionate</div>
-                    <span id="element"></span>
-                    <div class="buttons">
-                        <a href="https://github.com/diwaskhanal" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="#" class="btn"><i class="fas fa-download"></i> Download Resume</a>
-                    </div>
-            </div>
-            <div class="rightSection">
-                <img src="images/2X2.jpg" alt="Developer">
-            </div>
-        </section>
-
-        <hr>
-
-        <section class="secondSection">
-            <span class="text-gray">What I have done so far</span>
-            <h1>Experience</h1>
-            
-            <div class="timeline-container">
-                <div class="timeline-item">
-                    <div class="timeline-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">Frontend Developer</h3>
-                        <p class="timeline-date">2021-2023</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon">
-                        <i class="fas fa-paint-brush"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">UI/UX Designer</h3>
-                        <p class="timeline-date">2020-2021</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">Full Stack Developer</h3>
-                        <p class="timeline-date">2023-2025</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon">
-                        <i class="fas fa-tasks"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">Project Manager</h3>
-                        <p class="timeline-date">2022-2023</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon">
-                        <i class="fas fa-pencil-alt"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 class="timeline-title">Technical Writer</h3>
-                        <p class="timeline-date">2019-2020</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main> 
-
-    <footer>
-        <div class="footer">
-            <div class="footer-left">
-                <h3>Diwas Khanal</h3>
-            </div>
-            
-            <div class="footer-right">
-                <div class="social-icons">
-                    <a href="https://github.com/diwaskhanal" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/diwaskhanal/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
-                </div>
-            </div>
+    <article class="job left">
+      <div class="shot"><img loading="lazy" src="assets/work/pipe.webp" width="1600" height="1000" alt="Monitoring dashboard with site status, visitors and page load time"></div>
+      <div class="say">
+        <img class="tile" src="assets/art/tile-chips.webp" alt="">
+        <div>
+          <h3><a href="https://github.com/diwaskhanal/fleetops-pipeline">Fleet Ops pipeline</a></h3>
+          <p>Tests, releases and watches the app above. If a new version doesn't work, it goes back by itself. The backups are proven by restoring them.</p>
+          <p class="with">GitHub Actions, Docker, Prometheus, Grafana</p>
         </div>
-        
-        <div class="footer-rights">
-           Copyright &copy; 2025 | Diwas Khanal | All rights reserved
-        </div>
-    </footer>
+      </div>
+    </article>
 
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <script>
-      var typed = new Typed('#element', {
-        strings: ['Web Developer', 'UI/UX Designer', 'Full Stack Developer'],
-        typeSpeed: 50,
-        backSpeed: 30,
-        loop: true
-      });
-    </script>
-  </body>
+    <article class="job right">
+      <div class="shot"><img loading="lazy" src="assets/work/log.webp" width="1100" height="712" alt="Security dashboard with counts of alerts by how serious they are"></div>
+      <div class="say">
+        <img class="tile" src="assets/art/tile-rain.webp" alt="">
+        <div>
+          <h3><a href="https://github.com/diwaskhanal/log-watch">log-watch</a></h3>
+          <p>Reads server logs and spots attacks while they happen: password guessing, scanning, injection. I measured how much it catches, and the README says what it misses.</p>
+          <p class="with">Python, with nothing else to install</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="job wide scan">
+      <div class="shot compare" style="--at:50%">
+        <img loading="lazy" src="assets/work/scan-after.webp" width="620" height="374" alt="A sample picture after repair, with strong colours">
+        <img loading="lazy" class="before" src="assets/work/scan-before.webp" width="620" height="374" alt="The same picture before, faded and dusty">
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
+      </div>
+      <div class="say">
+        <img class="tile" src="assets/art/tile-bands.webp" alt="">
+        <div>
+          <h3><a href="https://github.com/diwaskhanal/old-scanner-rescue">Old Scanner Rescue</a></h3>
+          <p>Gets an unsupported scanner working on a new Mac, to save boxes of family photos. It finds every photo on the glass, cuts it out, turns it upright and repairs the faded ones.</p>
+          <p class="with">Python, macOS</p>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="also">Smaller things</h3>
+    <ul class="small">
+      <li><a href="https://github.com/diwaskhanal/futsalktm"><img src="assets/art/tile-stars.webp" alt=""><b>FutsalKTM</b><span>Find and book futsal courts around the Kathmandu Valley</span><i>React, Supabase</i></a></li>
+      <li><a href="https://github.com/diwaskhanal/personal-movie-database"><img src="assets/art/tile-spiral.webp" alt=""><b>MovieLog</b><span>A film diary in the terminal, kept as plain text</span><i>Python</i></a></li>
+      <li><a href="https://github.com/diwaskhanal/java-video-streamer"><img src="assets/art/tile-blocks.webp" alt=""><b>Video streamer</b><span>A server that sends video to many players at once</span><i>Java, MySQL</i></a></li>
+      <li><a href="https://github.com/diwaskhanal/ShopEasy"><img src="assets/art/tile-weave.webp" alt=""><b>ShopEasy</b><span>A practice online shop with a cart and an admin page</span><i>PHP, MySQL</i></a></li>
+      <li><a href="https://github.com/diwaskhanal/dotfiles"><img src="assets/art/tile-herring.webp" alt=""><b>dotfiles</b><span>My terminal, the way I like it</span><i>Zsh, tmux</i></a></li>
+    </ul>
+  </section>
+
+  <section class="posters" id="posters">
+    <h2>Posters</h2>
+    <div class="wall" tabindex="0" role="group" aria-label="Posters, scroll sideways">
+      <button><img loading="lazy" src="assets/posters/kathmandu.webp" alt="Kathmandu, a black and white street map poster"></button>
+      <button><img loading="lazy" src="assets/posters/phase.webp" alt="Phase Through, a dark silhouette in profile with two swirls"></button>
+      <button><img loading="lazy" src="assets/posters/three.webp" alt="Typography study of a large broken number three in violet"></button>
+      <button><img loading="lazy" src="assets/posters/angles.webp" alt="Angles, flat shapes in bright colours on mint green"></button>
+      <button><img loading="lazy" src="assets/posters/mahrez.webp" alt="Riyad Mahrez, a football poster in light blue"></button>
+      <button><img loading="lazy" src="assets/posters/air.webp" alt="Walk on Air, a practice shoe advert in teal and gold"></button>
+    </div>
+  </section>
+
+  <section class="off" id="ink">
+    <div class="offsay">
+      <h2>Ink</h2>
+      <p>Every pattern on this site is a scan of a pen drawing. The big one opens the page, the little squares mark the projects, and the rocket beside you came off this burnt piece of paper.</p>
+    </div>
+    <img class="burnt" loading="lazy" src="assets/art/burnt.webp" alt="A piece of burnt, stained paper covered in pen drawings: a rocket, a flying saucer, headphones, a ladder into a cloud">
+  </section>
+
+  <section class="writing" id="writing" data-writing hidden>
+    <h2>Writing</h2>
+    <div class="posts"></div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>So far</h2>
+    <dl>
+      <div><dt>2026</dt><dd><b>Web development internship</b> Building with Odoo 19.</dd></div>
+      <div><dt>2025 to 2026</dt><dd><b>President, Lawrence IT Club</b> Ran workshops and events at St. Lawrence College.</dd></div>
+      <div><dt>2025</dt><dd><b>Linux system administration</b> 40 hours of hands-on training at Wepro Technology.</dd></div>
+      <div><dt>Until 2027</dt><dd><b>B.Sc. CSIT, Tribhuvan University</b> Final year, at St. Lawrence College, Kathmandu.</dd></div>
+    </dl>
+  </section>
+
+  <section class="contact" id="contact">
+    <img class="ufo" loading="lazy" src="assets/art/ufo.webp" alt="" aria-hidden="true">
+    <h2>Say hello</h2>
+    <p><a class="mail" href="mailto:diwaskhanal@pm.me">diwaskhanal@pm.me</a></p>
+    <p class="links"><a href="https://github.com/diwaskhanal">GitHub</a> <a href="https://www.linkedin.com/in/diwaskhanal">LinkedIn</a></p>
+  </section>
+</main>
+
+<dialog class="big"><form method="dialog"><button aria-label="Close">Close</button></form><img alt=""></dialog>
+<script src="script.js" defer></script>
+</body>
 </html>

@@ -1,24 +1,16 @@
-# Portfolio website
+# diwaskhanal.com.np
 
-My personal website, live at **[diwaskhanal.com.np](https://diwaskhanal.com.np)**.
-
-It is plain HTML and CSS, with no framework and no build step. The typing effect on the home page uses
-[Typed.js](https://github.com/mattboldt/typed.js).
+My portfolio. Plain HTML, CSS and JavaScript, with nothing to install or build. The art is scanned from my own pen drawings.
 
 | File | What it is |
-| --- | --- |
-| `index.html` | Home page |
-| `about.html`, `projects.html`, `contact.html` | The other pages |
-| `style.css` | The look of every page |
-| `images/` | Pictures and icons |
-| `CNAME` | Tells GitHub Pages which web address to use. Do not delete it |
+|---|---|
+| `index.html` | All the words and projects |
+| `style.css` | Colours, type and layout |
+| `script.js` | The moving ink, the rocket and the small interactions |
+| `admin.html` | The writing desk: add writing, and show or hide the Writing section |
+| `content/writing.json` | The writing itself |
+| `assets/` | Art, posters, project pictures and fonts |
 
-## Change it
+To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
-```bash
-git clone https://github.com/diwaskhanal/portfolio-website.git
-cd portfolio-website
-python3 -m http.server 8000
-```
-
-Open <http://localhost:8000> to see it. GitHub Pages updates the live site a minute or two after a push.
+Fonts: Darker Grotesque and Hanken Grotesk, both under the SIL Open Font License.
