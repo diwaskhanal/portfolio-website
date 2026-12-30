@@ -109,3 +109,10 @@ h1{font-weight:900;font-size:clamp(5.2rem,16vw,15.5rem);line-height:.68;letter-s
   .about dl div,.posts article{grid-template-columns:1fr;gap:4px}.rocket{width:24px;right:7px}.work,.about,.writing,.off,.contact{padding-right:40px}.ufo{width:70px;top:calc(var(--gap) - 60px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Pictures stay quiet, like the paper, until you point at them. An opened poster shows its full colour. */
+.shot img,.shot video,.wall img{filter:grayscale(1) contrast(.96);transition:filter .7s var(--ease),translate .5s var(--ease)}
+.compare img{filter:saturate(.45)}
+.job:focus-within .shot :is(img,video),.wall button:focus-visible img{filter:none}
+@media(hover:hover){.job:hover .shot :is(img,video),.wall button:hover img{filter:none}}
+@media(hover:none){.shot img,.shot video,.wall img{filter:saturate(.3)}.compare img{filter:saturate(.6)}}
