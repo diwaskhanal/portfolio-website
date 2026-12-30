@@ -54,14 +54,29 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   img.complete && img.naturalWidth ? go() : img.addEventListener('load', go, { once: true });
 })();
 
-/* The rocket climbs as you read. */
+/* The rocket climbs as you read. It glides after the page and leans as it goes. */
 (function rocket() {
-  const r = $('.rocket'); let wait = false;
-  const move = () => { wait = false; const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
-    r.style.transform = `translateY(${-p * (innerHeight - r.offsetHeight - 90) - 14}px) rotate(32deg)`; r.style.opacity = scrollY > innerHeight * .5 ? 1 : 0;
-    const dark = $('.off').getBoundingClientRect(), y = r.getBoundingClientRect().top + 20; r.style.filter = dark.top < y && dark.bottom > y ? 'invert(1)' : ''; };
-  addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(move); } }, { passive: true }); addEventListener('resize', move); move();
+  const r = $('.rocket'), off = $('.off'); let at = 0, goal = 0, tilt = 0, on = false, room = 0, dark = [0, 0];
+  const measure = () => { room = innerHeight - r.offsetHeight - 90; const b = off.getBoundingClientRect(); dark = [b.top + scrollY, b.bottom + scrollY]; aim(); };
+  function step() {
+    const d = goal - at; at += d * (calm ? 1 : .085); tilt += ((calm ? 0 : Math.max(-16, Math.min(16, d * 90))) - tilt) * .12;
+    r.style.transform = `translate3d(0,${-at * room - 14}px,0) rotate(${32 + tilt}deg)`;
+    const y = scrollY + innerHeight - at * room - 40; r.classList.toggle('night', y > dark[0] && y < dark[1]);
+    on = Math.abs(d) > .0003 || Math.abs(tilt) > .05; if (on) requestAnimationFrame(step);
+  }
+  function aim() {
+    const max = document.documentElement.scrollHeight - innerHeight; goal = max > 0 ? scrollY / max : 0;
+    r.classList.toggle('up', scrollY > innerHeight * .5); if (!on) { on = true; requestAnimationFrame(step); }
+  }
+  addEventListener('scroll', aim, { passive: true }); addEventListener('resize', measure);
+  new ResizeObserver(measure).observe(document.body); measure();
 })();
+
+/* Things settle into place the first time you reach them. */
+if (!calm) {
+  const see = new IntersectionObserver(xs => xs.forEach(x => { if (x.isIntersecting) { x.target.classList.remove('wait'); see.unobserve(x.target); } }));
+  $$('.job .shot,.job .say,.small li,.wall button,.burnt,.offsay,.about dl div').forEach(n => { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('wait'); see.observe(n); } });
+}
 
 $$('.compare').forEach(c => $('input', c).addEventListener('input', e => c.style.setProperty('--at', e.target.value + '%')));
 
